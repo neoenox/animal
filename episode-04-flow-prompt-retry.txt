@@ -1,0 +1,304 @@
+=====================================================================
+第4回 音声生成エラー用 リトライ・プロンプト（Veo 3.1 - Lite / 720p / 8秒）
+元プロンプト: episode-04-flow-prompt.txt
+=====================================================================
+
+■ 実績（2026-12-09）
+VIDEO 2 は同一文面の再送で成功した。
+→ 「音声の生成に失敗しました」は、まず同じプロンプトを再送するのが正解。
+→ 文面を疑うのは、同一文面で2回連続して落ちてから。
+
+■ まず結論
+音声生成の失敗は「台詞が多すぎる」「日本語音声」「プロンプトが長い」のどれかで起きる。
+上から順に試して、どこで通るかで原因を切り分ける。**失敗時は課金されないので、切り分けは実質無料。**
+成功した段階で 10cr/本。全部で最大 40cr 程度。
+
+元プロンプトは 1,850〜2,170文字。まず **TIER 1（約1,000文字）** を試す。
+（元プロンプトを一度そのまま再実行するのも無駄ではない。一時的な失敗は普通に起きる）
+
+
+=====================================================================
+【TIER 1】本命：短縮版（3行構成を維持 / 約1,000文字）
+通ったらこれを3本ぶん使う。セリフとオチは元のまま。
+=====================================================================
+
+--- VIDEO 1 ---
+9:16 vertical at 720x1280, 8 seconds. Photoreal live-action wildlife documentary, one continuous shot, no cuts.
+Savanna waterhole in the early afternoon: warm murky water, black wet rocks, dry yellow grass, acacia trees far off. Soft sunlight from the left, shallow depth of field.
+@Meerkat stands upright on a dark rock at the left. @Capybara is chest-deep in the water at the right, only the head above the surface. Same individuals as the ingredient images. Locked camera, both heads in frame.
+The meerkat says in Japanese: ここ、すんでも いいですか。
+The capybara blinks once, then says in Japanese: いいですよ。 やちんは、 つきイチです。
+The meerkat says in Japanese: …いくらですか。
+Only the animal that is speaking moves its mouth. The other keeps its mouth closed. Speak slowly and clearly with a pause after each line.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+
+--- VIDEO 2 ---
+9:16 vertical at 720x1280, 8 seconds. Photoreal live-action wildlife documentary, one continuous shot, no cuts.
+Same savanna waterhole, same early afternoon light, same camera and lens as the previous clip.
+@Meerkat upright on the same dark rock at the left. @Capybara chest-deep in the water at the right. Same individuals as the ingredient images. Locked camera, both heads in frame.
+The capybara says in Japanese: ひなたぼっこ、 さんかいです。
+The meerkat tilts its head and says in Japanese: …それ、 おかねですか。
+The capybara says in Japanese: ここでは、 おかねです。
+Only the animal that is speaking moves its mouth. The other keeps its mouth closed. Speak slowly and clearly with a pause after each line.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+
+--- VIDEO 3 ---
+9:16 vertical at 720x1280, 8 seconds. Photoreal live-action wildlife documentary, one continuous shot, no cuts.
+Same savanna waterhole, same early afternoon light, same lens and grain as the previous clips.
+@Meerkat upright on the same dark rock at the left. @Capybara chest-deep in the water at the right. Same individuals as the ingredient images. Locked camera, framing stays the same.
+The meerkat leans forward and says in Japanese: わにさんも、 はらうんですか。
+The capybara says in Japanese: わにさんは、 ただです。
+The meerkat says in Japanese: なぜですか。
+The capybara pauses, then says quietly in Japanese: …こわいので。
+Then the capybara closes its eyes slowly. The meerkat freezes.
+Only the animal that is speaking moves its mouth. The other keeps its mouth closed. Speak slowly and clearly with a pause after each line.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+
+
+=====================================================================
+【TIER 2】密度テスト：各クリップ2行まで
+TIER 1 が落ちた場合。通れば「台詞の多さ」が原因。オチは VIDEO 3 の3行で個別に作る。
+=====================================================================
+
+--- VIDEO 1 ---
+9:16 vertical at 720x1280, 8 seconds. Photoreal wildlife documentary, one continuous shot.
+Savanna waterhole in the early afternoon, warm murky water, black wet rocks, dry grass, soft sunlight from the left, shallow depth of field.
+@Meerkat upright on a dark rock at the left. @Capybara chest-deep in the water at the right. Same individuals as the ingredient images. Locked camera, both heads in frame.
+The meerkat says in Japanese: ここ、すんでも いいですか。
+The capybara blinks once, then says in Japanese: いいですよ。 やちんは、 つきイチです。
+Only the speaker moves its mouth. Slow, clear speech.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+
+--- VIDEO 2 ---
+9:16 vertical at 720x1280, 8 seconds. Photoreal wildlife documentary, one continuous shot.
+Same savanna waterhole, same light, same camera as the previous clip.
+@Meerkat upright on the same dark rock at the left. @Capybara chest-deep in the water at the right. Same individuals as the ingredient images. Locked camera.
+The capybara says in Japanese: ひなたぼっこ、 さんかいです。
+The meerkat tilts its head and says in Japanese: …それ、 おかねですか。
+Only the speaker moves its mouth. Slow, clear speech.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+
+--- VIDEO 3 ---
+9:16 vertical at 720x1280, 8 seconds. Photoreal wildlife documentary, one continuous shot.
+Same savanna waterhole, same light, same lens as the previous clips.
+@Meerkat upright on the same dark rock at the left. @Capybara chest-deep in the water at the right. Same individuals as the ingredient images. Locked camera.
+The meerkat says in Japanese: わにさんは、 なぜ ただなんですか。
+The capybara pauses, then says quietly in Japanese: …こわいので。
+Then the capybara closes its eyes slowly and the meerkat freezes.
+Only the speaker moves its mouth. Slow, clear speech.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+
+
+=====================================================================
+【TIER 3】日本語TTSの判定：1話者・1行だけ
+これが落ちたら、原因は台詞の量ではなく「日本語音声」そのもの。
+=====================================================================
+9:16 vertical at 720x1280, 8 seconds. Photoreal wildlife documentary, one continuous shot.
+Savanna waterhole in the early afternoon, warm murky water, dry grass, soft sunlight, shallow depth of field.
+@Capybara is chest-deep in the water, only the head above the surface. Same individual as the ingredient image. Locked close-up.
+The capybara says slowly in Japanese: ここでは、 おかねです。
+The capybara's mouth moves while it speaks, then it stays still and blinks.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no cut.
+
+
+=====================================================================
+【TIER 4】切り分け：英語1行（TIER 3 も落ちた場合）
+これが通れば「日本語音声」が原因と確定。
+=====================================================================
+9:16 vertical at 720x1280, 8 seconds. Photoreal wildlife documentary, one continuous shot.
+Savanna waterhole in the early afternoon, warm murky water, dry grass, soft sunlight, shallow depth of field.
+@Capybara is chest-deep in the water, only the head above the surface. Same individual as the ingredient image. Locked close-up.
+The capybara says slowly in English: This is my water.
+The capybara's mouth moves while it speaks, then it stays still and blinks.
+Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no cut.
+
+
+=====================================================================
+【結果別の対応】
+=====================================================================
+TIER 1 成功
+  → TIER 1 の3本で完成。以降のエピソードも「1,000文字・3行・日本語明示」を標準にする。
+
+TIER 1 失敗 / TIER 2 成功
+  → 原因は台詞の密度。台本を「1クリップ2行」に再構成する（episode-04.md を書き換える）。
+    VIDEO 3 のオチ（4行）は、3行版で単独生成して通るか確認。
+
+TIER 2 失敗 / TIER 3 成功
+  → 原因はターン数（話者の切り替え回数）。1クリップ1話者に分割し、クリップ数を4〜6本に増やす。
+
+TIER 3 失敗 / TIER 4 成功
+  → 原因は日本語音声。Veo で日本語を喋らせるのは諦め、**プランD**へ。
+
+TIER 3・4 とも失敗
+  → 音声生成が不安定。**プランD**へ。
+
+
+=====================================================================
+【プランD】無音で映像だけ生成し、音声は編集で載せる
+=====================================================================
+1. Veo で台詞なしの映像を生成する（プロンプト例は下）。環境音のみ。
+2. 日本語の声は TTS（Gemini TTS / Muse の音声生成）で作る。キャラごとに声を固定できるので、
+   3本を通した声の一貫性はむしろ上がる。
+3. 編集でタイミングを合わせる。口パクは合わないので、**口元が映らない構図**にする
+   （水面上の目のアップ、後ろ姿、水面すれすれの引き）。台詞は字幕で見せる。
+
+--- 無音版 VIDEO 1 ---
+9:16 vertical at 720x1280, 8 seconds. Photoreal wildlife documentary, one continuous shot.
+Savanna waterhole in the early afternoon, warm murky water, black wet rocks, dry grass, soft sunlight from the left, shallow depth of field.
+@Meerkat stands upright on a dark rock at the left, looking at @Capybara. @Capybara is chest-deep in the water at the right, only the head above the surface. Same individuals as the ingredient images.
+No dialogue, no voices, no speech. The animals are silent: the meerkat shifts its weight and flicks its tail, the capybara blinks slowly and its nose twitches.
+Ambient sound only: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+
+
+=====================================================================
+【TIER 1 の VIDEO 2 だけ落ちる場合】
+VIDEO 1 は同じ3行・3ターンで通っているので、行数やターン数が原因とは限らない。
+まず同一文面で2回リトライ（失敗は課金されない）。それでも落ちるなら下を上から試す。
+=====================================================================
+
+■ 試す順番
+1. 同一文面でリトライ x2（一時的な失敗は普通に起きる）
+2. V2-α（ターン明示・最終行を短く）        ← 一番期待できる
+3. V2-γ（台詞をカタカナ表記に変える）      ← 文字列が原因かの切り分け
+4. V2-β（2行に減らす）                     ← 通れば密度が原因。再構成案は下
+
+---------------------------------------------------------------------
+V2-α ターン明示 + 最終行を短縮
+---------------------------------------------------------------------
+9:16 vertical at 720x1280, 8 seconds. Photoreal live-action wildlife documentary, one continuous shot, no cuts.
+Same savanna waterhole, same early afternoon light, same camera and lens as the previous clip.
+@Meerkat sits upright on the same dark rock at the left. @Capybara is chest-deep in the water at the right. Same individuals as the ingredient images. Locked camera, both heads in frame.
+The capybara speaks first, in Japanese: ひなたぼっこ、 さんかいです。
+Only after it finishes, the meerkat tilts its head and says in Japanese: それ、 おかねですか。
+Only after that, the capybara says in Japanese: ここでは おかねです。
+One animal speaks at a time. Wait for the previous line to finish. A short pause after each line. No overlapping voices.
+Only the animal that is speaking moves its mouth. The other keeps its mouth closed.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+
+---------------------------------------------------------------------
+V2-γ 台詞をカタカナ表記にする（文字列の切り分け）
+---------------------------------------------------------------------
+9:16 vertical at 720x1280, 8 seconds. Photoreal live-action wildlife documentary, one continuous shot, no cuts.
+Same savanna waterhole, same early afternoon light, same camera and lens as the previous clip.
+@Meerkat sits upright on the same dark rock at the left. @Capybara is chest-deep in the water at the right. Same individuals as the ingredient images. Locked camera, both heads in frame.
+The capybara says in Japanese: ヒナタボッコ、 サンカイデス。
+The meerkat tilts its head and says in Japanese: ソレ、 オカネデスカ。
+The capybara says in Japanese: ココデハ、 オカネデス。
+Only the animal that is speaking moves its mouth. The other keeps its mouth closed. Slow, clear speech with a pause after each line.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+（字幕は元のひらがな/漢字のまま。音声だけカタカナ発音になる）
+
+---------------------------------------------------------------------
+V2-β 2行に減らす
+---------------------------------------------------------------------
+9:16 vertical at 720x1280, 8 seconds. Photoreal live-action wildlife documentary, one continuous shot, no cuts.
+Same savanna waterhole, same early afternoon light, same camera and lens as the previous clip.
+@Meerkat sits upright on the same dark rock at the left. @Capybara is chest-deep in the water at the right. Same individuals as the ingredient images. Locked camera, both heads in frame.
+There are exactly two lines of dialogue in this shot, nothing else.
+The capybara says in Japanese: ひなたぼっこ、 さんかいです。
+The meerkat tilts its head and says in Japanese: それ、 おかねですか。
+Only the animal that is speaking moves its mouth. The other keeps its mouth closed. Slow, clear speech with a pause after each line.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+
+---------------------------------------------------------------------
+V2-β が通った場合の台本の組み替え（オチは落とさない）
+---------------------------------------------------------------------
+「ここでは、おかねです」を VIDEO 3 の頭に移す。1行が短いので、VIDEO 3 は5ターンでも
+合計28モーラで8秒に収まる。
+
+VIDEO 3（改）
+  カピバラ「ここでは、 おかねです。」       10
+  ミーア　「わにさんは？」                  6
+  カピバラ「ただです。」                    4
+  ミーア　「なぜ。」                        2
+  カピバラ「…こわいので。」                 6
+  合計28モーラ -> 約4.8秒 + 間3回で約6.5秒
+
+VIDEO 2（改）は2行で終わるので、余った尺は無言のリアクション（尻尾が止まる）に使う。
+編集で VIDEO 2 の末尾を0.5秒トリムして間を詰めれば、24秒は維持できる。
+
+---------------------------------------------------------------------
+補足
+---------------------------------------------------------------------
+- エラーが「音声の生成に失敗しました」ではなく別の文言（安全性・権利・尺など）なら原因が違う。
+  その場合は文言をそのまま貼ってくれれば、そこから絞る。
+- 3行が通る VIDEO 1 と落ちる VIDEO 2 の差は、現時点では「台詞の文字列」しか無い。
+  だから α（言い回しを変える）と γ（表記を変える）を先に試す価値がある。
+- 全部落ちたらプランD（無音 + TTS）。
+
+
+=====================================================================
+【V2 が α / γ / β でも落ちた場合】
+ここまで来たら、落ちる原因は台詞の文字列そのもの。1変数ずつ動かす。
+=====================================================================
+
+---------------------------------------------------------------------
+V2-ε 言い回しを変える（オチは維持 / 合計27モーラ）
+---------------------------------------------------------------------
+9:16 vertical at 720x1280, 8 seconds. Photoreal live-action wildlife documentary, one continuous shot, no cuts.
+Same savanna waterhole, same early afternoon light, same camera and lens as the previous clip.
+@Meerkat sits upright on the same dark rock at the left. @Capybara is chest-deep in the water at the right. Same individuals as the ingredient images. Locked camera, both heads in frame.
+The capybara speaks first, in Japanese: やちんは、 ひなたぼっこ さんかいです。
+Only after it finishes, the meerkat says in Japanese: おかね、 ですか。
+Only after that, the capybara says in Japanese: おかね、 です。
+One animal speaks at a time. No overlapping voices. A short pause after each line.
+Only the animal that is speaking moves its mouth. The other keeps its mouth closed.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no extra animals, no cut.
+（字幕用台本は元の「それ、お金ですか。」「ここでは、お金です。」のままでよい。意味は同じ）
+
+---------------------------------------------------------------------
+切り分け：1行だけ（カピバラの1行目のみ）
+---------------------------------------------------------------------
+これが落ちる -> その文字列（ひなたぼっこ / さんかい）が原因。単語を差し替える。
+これが通る   -> 文字列ではなく、複数話者の組み合わせが原因。2行版（β）で組み直す。
+※成功すると10cr消費するので、α〜εを全部試した後の最終手段。
+
+9:16 vertical at 720x1280, 8 seconds. Photoreal live-action wildlife documentary, one continuous shot, no cuts.
+Savanna waterhole in the early afternoon, warm murky water, black wet rocks, dry grass, soft sunlight from the left, shallow depth of field.
+@Capybara is chest-deep in the water, only the head above the surface. Same individual as the ingredient image. Locked close-up.
+The capybara says slowly in Japanese: ひなたぼっこ、 さんかいです。
+Its mouth moves while it speaks, then it stays still and blinks.
+All dialogue is Japanese only. Do not speak English. Do not read these instructions aloud.
+Ambient sound: water lapping, insects, light wind. No music.
+No subtitles, no on-screen text, no logo, no animation, no 3D, no clothing, no humans, no cut.
+
+---------------------------------------------------------------------
+もう1つの逃げ道：VIDEO 2 を Extend で作る
+---------------------------------------------------------------------
+TIER 1 の VIDEO 2 のプロンプトを、VIDEO 1 を生成したクリップの Extend に貼る。
+Extend は音声も別パイプラインで作られるので、単体生成で落ちる文面が通ることがある。
+（Extend は Veo 3.1 Lite で生成されるため、モデルと解像度は変わらない）
+
+---------------------------------------------------------------------
+最終判断
+---------------------------------------------------------------------
+α / γ / β / ε + Extend のどれかが通る
+  -> その文面を採用。通った文面のクセ（ターン明示・カタカナ・行数）を次回の標準にする。
+全部落ちる
+  -> プランD（無音 + TTS）。口元が映らない構図に切り替える。
+     この場合、VIDEO 2 の台詞は音声のみで作れるので、Veo の音声に依存しない分だけ安定する。

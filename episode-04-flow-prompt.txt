@@ -1,0 +1,120 @@
+=====================================================================
+第4回「この水場、わたしのです」 Google Flow 用プロンプト
+9:16 / 8秒 × 3クリップ / 24秒 / 台本: episode-04.md
+=====================================================================
+
+■ 変更点（第3回から）
+- セリフを各クリップ 3〜4行・32モーラ以内に削減。8秒に対して余白を残す
+- 「ゆっくり、明瞭に、1行ごとに間」をプロンプトで明示（早口対策の本体は行数の削減）
+- 破天荒さは前提（大家・家賃・通貨）で出し、喋り方は淡々のまま
+
+■ Flow の設定（固定）
+- モード: Ingredients to Video
+- モデル: Veo 3.1 - Lite（固定）
+- 解像度: 720p（720×1280） ／ アスペクト比 9:16 ／ 長さ 8秒
+- クレジット: 10cr/本 × 3本 = 30cr
+- 出力本数: 1本（ダメなら同じプロンプトでリロール）
+- Ingredient: Capybara / Meerkat / Savanna（第3回と同じ画像を使い回す。無ければ episode-03-flow-prompt.txt の【準備】で作成）
+- 全クリップで Ingredient・光・レンズ感・解像度を変えない
+- 最終書き出し: 720×1280 を 1080×1920 へ 1.5倍拡大（Lanczos ＋ 軽いシャープ）。完成仕様は 1080×1920 / 9:16
+
+
+=====================================================================
+【VIDEO 1】フック（0-8秒）3行
+=====================================================================
+9:16 vertical at 720x1280, 8 seconds, photoreal live-action wildlife documentary. One single continuous shot with no cuts.
+
+Scene: a savanna waterhole in the early afternoon. Warm slightly murky water, black wet rocks, dry yellow grass, acacia trees far in the background. Soft natural sunlight from camera left, shallow depth of field, 85mm telephoto look, fine natural grain, real wet fur.
+
+Subjects: @Capybara, an adult capybara standing chest-deep in the water at the right of frame, only the head above the surface. @Meerkat, an adult meerkat standing upright on a flat dark rock at the left of frame. Same individuals as the ingredient images: same fur pattern, same body shape, same face.
+
+Camera: locked medium two-shot, static. Both heads inside the frame and in focus. No shake, no zoom, no reframing.
+
+Performance: the meerkat is earnest and a little nervous. The capybara is completely matter-of-fact, as if conducting ordinary business. Calm, heavy, unhurried movement.
+
+Dialogue: every line is natural Japanese, spoken by the animals themselves with accurate lip sync and a Japanese mouth shape. Speak slowly and clearly, in an unhurried pace, with a clear pause after each line. Do not rush any line. Only the speaking animal moves its mouth and jaw; the other keeps its mouth completely closed, jaw and muzzle still, and reacts with eyes, ears, head and tail only. Never two mouths moving at once. No narrator, no off-screen voice, no overlapping speech.
+
+The meerkat leans forward and says: ここ、すんでも いいですか。
+The capybara blinks once, slowly, then says: いいですよ。 やちんは、 つきイチです。
+The meerkat says, after a short beat: …いくらですか。
+The capybara does not answer yet. It keeps looking at the water and blinks again.
+
+Voices: the capybara is a low, slow, flat adult male voice. The meerkat is a higher, clear adult male voice, but not fast. The two voices stay identical in all three clips.
+
+Sound: gentle water lapping, dry insects, one distant bird, light breeze in the grass. No music.
+
+No subtitles, no captions, no on-screen text, no logos, no watermark. No animation, no 3D render, no cartoon, no clothing, no human hands, no extra animals, no cut, no scene change.
+
+
+=====================================================================
+【VIDEO 2】展開（8-16秒）3行
+=====================================================================
+9:16 vertical at 720x1280, 8 seconds, photoreal live-action wildlife documentary. One single continuous shot with no cuts.
+
+Scene: the same savanna waterhole, same early afternoon light, same camera position and lens as the previous clip. Warm slightly murky water, black wet rocks, dry yellow grass, acacia trees far in the background. Shallow depth of field, 85mm telephoto look, fine natural grain.
+
+Subjects: @Capybara, the same adult capybara, chest-deep in the water at the right of frame. @Meerkat, the same adult meerkat, upright on the same flat dark rock at the left of frame. Identical individuals to the ingredient images and to the previous clip.
+
+Camera: locked medium two-shot, static. No cut, no push-in, no shake.
+
+Performance: the capybara answers like a landlord stating a normal condition, without any joke in its voice. The meerkat listens seriously and only tilts its head. Both animals move very little.
+
+Dialogue: natural Japanese, accurate lip sync. Speak slowly and clearly with a clear pause after each line; never rush. Only the speaking animal moves its mouth and jaw; the listener keeps its mouth fully closed with a still jaw and muzzle, and reacts with eyes, ears, head and tail only. No narrator, no off-screen voice, no overlapping speech.
+
+The capybara says: ひなたぼっこ、 さんかいです。
+The meerkat tilts its head and says, after a beat: …それ、 おかねですか。
+The capybara answers immediately, flatly: ここでは、 おかねです。
+Then the meerkat's tail stops moving and neither animal speaks.
+
+Voices identical to the previous clip: capybara low, slow and flat; meerkat higher and clear but not fast.
+
+Sound: water lapping, insects, breeze in dry grass. No music.
+
+No subtitles, no captions, no on-screen text, no logos, no watermark. No animation, no 3D render, no cartoon, no clothing, no human hands, no extra animals, no cut, no scene change.
+
+
+=====================================================================
+【VIDEO 3】オチ（16-24秒）4行
+=====================================================================
+9:16 vertical at 720x1280, 8 seconds, photoreal live-action wildlife documentary. One single continuous shot with no cuts.
+
+Scene: the same savanna waterhole, same early afternoon light, same lens and grain as the previous clips. Warm slightly murky water, black wet rocks, dry yellow grass, acacia trees far in the background. Shallow depth of field.
+
+Subjects: @Capybara, the same adult capybara, chest-deep in the water on the right. @Meerkat, the same adult meerkat, upright on the same flat dark rock on the left. Identical individuals to the ingredient images and the previous clips.
+
+Camera: locked two-shot, static, framing stays the same to the end. No cut, no zoom.
+
+Performance: the meerkat leans in, completely serious, asking a practical question. The capybara answers without any change of expression. Its last line is flat and quiet, with no emphasis, as if it were obvious.
+
+Dialogue: natural Japanese, accurate lip sync. Speak slowly and clearly with a clear pause after each line; never rush. Only the speaking animal moves its mouth and jaw; the listener keeps its mouth closed with a still jaw and muzzle, and reacts with eyes, ears, head and tail only. No narrator, no off-screen voice, no overlapping speech.
+
+The meerkat leans forward and says: わにさんも、 はらうんですか。
+The capybara says: わにさんは、 ただです。
+The meerkat says: なぜですか。
+The capybara pauses for about one second, then says quietly: …こわいので。
+Then the capybara closes its eyes slowly and sinks a few centimeters into the water. The meerkat freezes with its mouth slightly open and does not move at all until the end.
+
+Voices identical to the previous clips: capybara low, slow and flat; meerkat higher and clear but not fast.
+
+Sound: water lapping, insects, breeze. The last two seconds have no dialogue, only water and wind. No music.
+
+No subtitles, no captions, no on-screen text, no logos, no watermark. No animation, no 3D render, no cartoon, no clothing, no human hands, no extra animals, no cut, no scene change.
+
+
+=====================================================================
+【Ingredient を使わずテキストだけで生成する場合の追記ブロック】
+（各プロンプトの Scene 段落の直後に挿入）
+=====================================================================
+Characters: an adult capybara with coarse brown fur, a barrel-shaped body, tiny rounded ears, small round black eyes and a broad blunt muzzle, standing chest-deep in the water. An adult meerkat with sandy beige fur, darker ear tips, a thin upright body, small black eyes, tiny ears and a thin tapered tail, standing on a flat dark rock. Real wild animals photographed on location, natural fur detail, no anthropomorphic features.
+
+
+=====================================================================
+【早口になった / 尺が詰まったときの直し方】
+=====================================================================
+1. まず疑うのは行数。8秒に入れるのは3行まで、4行目は短い一言だけ。
+2. プロンプトの "Speak slowly and clearly ... clear pause after each line" を消さない。ただし指示だけでは遅くならないので、行数を減らすのが本体。
+3. それでも詰まる場合は、そのクリップを2分割して生成し、編集で間を詰める（セリフは削らない。オチが壊れる）。
+4. カピバラが速く喋る → "low, slow, flat, almost sleepy" を追加。ミーアが速い → "clear but not fast" を追加。
+5. 非発話者の口が動く → "locked close-up on the speaking animal, the other animal out of frame" に変更し、話者ごとに別クリップで生成。
+6. 字幕が画面に出る → セリフを引用符で囲まない（現在の文面は囲っていない）。
+7. モデルと解像度は変えない。Veo 3.1 - Lite / 720p / 8秒で固定し、直すのはプロンプトと台詞の行数だけにする。
