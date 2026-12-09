@@ -3,52 +3,115 @@
 #
 #   ./build_shorts.sh out/最終.mp4 bgm.mp3 clip1.mp4 clip2.mp4 ...
 #
-# 出力: 1080x1920 / 24fps / 48kHz / 台詞 -16 LUFS 基準 / BGM は台詞の14dB下 / 仕上げ -14 LUFS
+# 出力: 1080x1920 / 24fps / 48kHz ステレオ / 台詞 -16 LUFS 基準 / BGM は台詞の14dB下 / 仕上げ -14 LUFS
+# 尺: 15〜30秒が基準。超えたら警告し「どの1本を外すと収まるか」だけ出す（勝手には削らない）。
 set -euo pipefail
+
+# ffmpeg / ffprobe が PATH に無い場合の保険（WinGet で入れた既定の場所）
+if ! command -v ffmpeg >/dev/null 2>&1 || ! command -v ffprobe >/dev/null 2>&1; then
+  _windir="$LOCALAPPDATA/Microsoft/WinGet/Links"
+  if command -v cygpath >/dev/null 2>&1 && [ -n "${LOCALAPPDATA:-}" ]; then
+    _windir="$(cygpath -u "$LOCALAPPDATA")/Microsoft/WinGet/Links"
+  fi
+  for d in "$_windir" "/c/Program Files/ffmpeg/bin"; do
+    if [ -x "$d/ffmpeg.exe" ] || [ -x "$d/ffmpeg" ]; then export PATH="$d:$PATH"; break; fi
+  done
+fi
+command -v ffmpeg >/dev/null 2>&1 || { echo "ffmpeg が見つからない（PATH を確認）" >&2; exit 1; }
+command -v ffprobe >/dev/null 2>&1 || { echo "ffprobe が見つからない（PATH を確認）" >&2; exit 1; }
 
 OUT="${1:?output path}"; BGM="${2:?bgm path}"; shift 2
 [ $# -ge 1 ] || { echo "クリップを1本以上指定する" >&2; exit 1; }
 
 W=1080; H=1920; FPS=24
 SCALE="scale=${W}:${H}:flags=lanczos,unsharp=5:5:0.5:5:5:0.0,setsar=1,fps=${FPS}"
+ASTD="aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
 
-inputs=(); vf=""; af=""
+# --- 事前チェック（映像/音声の有無と尺）------------------------------------
+inputs=(); vf=""; af=""; DURS=()
 i=0
 for c in "$@"; do
   [ -f "$c" ] || { echo "クリップが無い: $c" >&2; exit 1; }
+  kinds=$(ffprobe -v error -show_entries stream=codec_type -of csv=p=0 "$c" | sort -u | tr '\n' ' ')
+  case "$kinds" in
+    *video*) ;;
+    *) echo "映像ストリームが無い: $c" >&2; exit 1 ;;
+  esac
+  case "$kinds" in
+    *audio*) ;;
+    *) echo "音声ストリームが無い: $c（無音トラックを入れるか、音声付きで再生成する）" >&2; exit 1 ;;
+  esac
+  d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$c")
+  DURS+=("$d")
   inputs+=(-i "$c")
   vf+="[${i}:v]${SCALE}[v${i}];"
-  af+="[${i}:a]aresample=48000[a${i}];"
+  af+="[${i}:a]${ASTD}[a${i}];"
   i=$((i+1))
 done
 [ -f "$BGM" ] || { echo "BGMが無い: $BGM" >&2; exit 1; }
 inputs+=(-i "$BGM")
 
 TOTAL=0
-for c in "$@"; do
-  d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$c")
+for d in "${DURS[@]}"; do
   TOTAL=$(awk -v a="$TOTAL" -v b="$d" 'BEGIN{print a+b}')
 done
 TOTAL=$(awk -v t="$TOTAL" 'BEGIN{printf "%.3f", t}')
 FO=$(awk -v t="$TOTAL" 'BEGIN{printf "%.2f", t-1.7}')
+
+# --- 尺の確認 -------------------------------------------------------------
+if awk -v t="$TOTAL" 'BEGIN{exit !(t>30)}'; then
+  {
+    echo "警告: ${TOTAL}s は仕様の上限30秒を超えている（クリップは削っていない）。"
+    n=0
+    for d in "${DURS[@]}"; do
+      n=$((n+1))
+      printf '  %d本目: %.2fs\n' "$n" "$d"
+    done
+    found=0
+    n=0
+    for d in "${DURS[@]}"; do
+      n=$((n+1))
+      rem=$(awk -v t="$TOTAL" -v x="$d" 'BEGIN{printf "%.2f", t-x}')
+      if awk -v r="$rem" 'BEGIN{exit !(r<=30)}'; then
+        printf '  案: %d本目を外すと %ss（30秒以内）\n' "$n" "$rem"
+        found=1
+      fi
+    done
+    if [ "$found" = "0" ]; then
+      echo "  案: 1本外しても収まらない。短いクリップに差し替えるか尺を詰める。"
+    fi
+  } >&2
+elif awk -v t="$TOTAL" 'BEGIN{exit !(t<15)}'; then
+  echo "注意: ${TOTAL}s は仕様の下限15秒を下回る。クリップを足すか尺を伸ばす。" >&2
+fi
 
 vcat=""; for j in $(seq 0 $((i-1))); do vcat+="[v${j}]"; done
 acat=""; for j in $(seq 0 $((i-1))); do acat+="[a${j}]"; done
 
 FILTER="${vf}${af}${vcat}concat=n=${i}:v=1:a=0[v];${acat}concat=n=${i}:v=0:a=1[d0];"
 FILTER+="[d0]loudnorm=I=-16:TP=-2:LRA=11[d];"
-FILTER+="[${i}:a]aresample=48000,atrim=0:${TOTAL},asetpts=N/SR/TB,loudnorm=I=-30:TP=-6:LRA=11,afade=t=in:st=0:d=1.5,afade=t=out:st=${FO}:d=1.7[bg];"
-FILTER+="[d][bg]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
+FILTER+="[${i}:a]${ASTD},atrim=0:${TOTAL},asetpts=N/SR/TB,loudnorm=I=-30:TP=-6:LRA=11,afade=t=in:st=0:d=1.5,afade=t=out:st=${FO}:d=1.7[bg];"
+FILTER+="[d][bg]amix=inputs=2:duration=first:normalize=0,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
 
 echo "clips=$i  total=${TOTAL}s  output=${OUT}"
-if awk -v t="$TOTAL" 'BEGIN{exit !(t>31)}'; then
-  echo "警告: ${TOTAL}s は仕様の上限30秒を超えている。1本外すか短いクリップに差し替える。" >&2
-fi
 
 ffmpeg -hide_banner -loglevel error -y "${inputs[@]}" -filter_complex "${FILTER}" \
   -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p \
-  -c:a aac -b:a 192k -ar 48000 -movflags +faststart "$OUT"
+  -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart "$OUT"
 
 ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$OUT"
-ffmpeg -hide_banner -nostats -i "$OUT" -af loudnorm=I=-14:TP=-1.5:print_format=json -f null - 2>&1 \
-  | grep -E '"input_i"|"input_tp"' || true
+
+# --- 仕上がりの検収（-14 LUFS / TP -1.5 を狙う）----------------------------
+MEAS=$(ffmpeg -hide_banner -nostats -i "$OUT" -af loudnorm=I=-14:TP=-1.5:print_format=json -f null - 2>&1 || true)
+I=$(printf '%s\n' "$MEAS" | sed -n 's/.*"input_i" *: *"\([-0-9.]*\)".*/\1/p' | head -1)
+TP=$(printf '%s\n' "$MEAS" | sed -n 's/.*"input_tp" *: *"\([-0-9.]*\)".*/\1/p' | head -1)
+if [ -n "$I" ] && [ -n "$TP" ]; then
+  echo "仕上がり: ${I} LUFS / TP ${TP} dBTP"
+  if awk -v i="$I" -v tp="$TP" 'BEGIN{exit !(i>=-15 && i<=-13 && tp<=-1.0)}'; then
+    echo "検収: OK（-14±1 LUFS / TP -1.5 目安）"
+  else
+    echo "検収: 要確認（目標は -14 LUFS / TP -1.5）" >&2
+  fi
+else
+  echo "検収: ラウドネスを測れなかった" >&2
+fi
