@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-OUT=""; BGM=""; TITLE=""; DESC=""; PRIVACY="public"; BUILD_ONLY=0; AUTHUSER=""; CHANNEL=""; CLIPS=()
+OUT=""; BGM=""; TITLE=""; DESC=""; PRIVACY="public"; BUILD_ONLY=0; AUTHUSER=""; CHANNEL=""; SUB=""; CLIPS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --bgm) BGM="${2:?}"; shift 2 ;;
@@ -17,6 +17,7 @@ while [ $# -gt 0 ]; do
     --privacy) PRIVACY="${2:?}"; shift 2 ;;
     --authuser) AUTHUSER="${2:?}"; shift 2 ;;
     --channel) CHANNEL="${2:?}"; shift 2 ;;
+    --sub) SUB="${2:?}"; shift 2 ;;
     --build-only) BUILD_ONLY=1; shift ;;
     -*) echo "unknown option: $1" >&2; exit 2 ;;
     *) if [ -z "$OUT" ]; then OUT="$1"; else CLIPS+=("$1"); fi; shift ;;
@@ -30,7 +31,9 @@ DEFAULT_DESC='音楽：魔王魂「パピー」 https://maou.audio/bgm_piano06/ 
 [ -n "$DESC" ] || DESC="$DEFAULT_DESC"
 
 mkdir -p "$(dirname "$OUT")"
-./build_shorts.sh "$OUT" "$BGM" "${CLIPS[@]}"
+BUILD_ARGS=()
+[ -n "$SUB" ] && BUILD_ARGS+=(--sub "$SUB")
+./build_shorts.sh "$OUT" "$BGM" "${BUILD_ARGS[@]}" "${CLIPS[@]}"
 
 if [ "$BUILD_ONLY" = "1" ]; then
   echo "== build-only で終了: $OUT"
