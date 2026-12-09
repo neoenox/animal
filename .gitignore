@@ -1,0 +1,8 @@
+# 成果物（大きいバイナリ）
+out/
+*.mp4
+
+# 一時ファイル
+.tmp_research/
+*.log
+node_modules/
