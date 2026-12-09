@@ -40,6 +40,19 @@
 
 `build_shorts.sh` は最後に仕上がりを測り、-14±1 LUFS に入っていれば `検収: OK` を出す。
 
+## 字幕（任意）
+
+`--sub` に SRT を渡すと焼き込む。
+
+```bash
+./publish.sh out/今日.mp4 --bgm BGM.mp3 --title "..." --sub subs.srt clip1.mp4 clip2.mp4 ...
+```
+
+- 1行20文字以内、表示は台詞の頭出しに合わせる（タイミングは SRT 側で指定）。
+- 体裁は既定で Noto Sans JP / 64px / 太字 / 縁取り4 / 下から420px（YouTube の UI と重ならない位置）。
+- `--sub-size 72` のようにサイズだけ変えられる。ASS を直接渡すこともできる。
+- 位置が低い・高いと感じたら `tools/srt2ass.js` の MarginV（解像度は PlayRes 1080x1920）を調整する。
+
 ## 構成
 
 ```text

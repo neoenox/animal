@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-# 分割クリップを YouTube Shorts 用に仕上げる（連結 + BGM + ラウドネス）
+# 分割クリップを YouTube Shorts 用に仕上げる（連結 + BGM + ラウドネス + 任意で字幕）
 #
 #   ./build_shorts.sh out/最終.mp4 bgm.mp3 clip1.mp4 clip2.mp4 ...
+#   ./build_shorts.sh out/最終.mp4 bgm.mp3 --sub subs.srt clip1.mp4 clip2.mp4 ...
 #
 # 出力: 1080x1920 / 24fps / 48kHz ステレオ / 台詞 -16 LUFS 基準 / BGM は台詞の14dB下 / 仕上げ -14 LUFS
 # 尺: 15〜30秒が基準。超えたら警告し「どの1本を外すと収まるか」だけ出す（勝手には削らない）。
@@ -20,17 +21,44 @@ fi
 command -v ffmpeg >/dev/null 2>&1 || { echo "ffmpeg が見つからない（PATH を確認）" >&2; exit 1; }
 command -v ffprobe >/dev/null 2>&1 || { echo "ffprobe が見つからない（PATH を確認）" >&2; exit 1; }
 
-OUT="${1:?output path}"; BGM="${2:?bgm path}"; shift 2
-[ $# -ge 1 ] || { echo "クリップを1本以上指定する" >&2; exit 1; }
+SUBS=""; SUB_SIZE=64
+ARGS=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --sub) SUBS="${2:?}"; shift 2 ;;
+    --sub-size) SUB_SIZE="${2:?}"; shift 2 ;;
+    *) ARGS+=("$1"); shift ;;
+  esac
+done
+
+OUT="${ARGS[0]:?output path}"; BGM="${ARGS[1]:?bgm path}"
+CLIPS=("${ARGS[@]:2}")
+[ ${#CLIPS[@]} -ge 1 ] || { echo "クリップを1本以上指定する" >&2; exit 1; }
 
 W=1080; H=1920; FPS=24
 SCALE="scale=${W}:${H}:flags=lanczos,unsharp=5:5:0.5:5:5:0.0,setsar=1,fps=${FPS}"
 ASTD="aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
 
+# 字幕はパスをフィルタ文字列に書くとエスケープで壊れるので、単純名でコピーする
+SUB_TMP=""
+if [ -n "$SUBS" ]; then
+  [ -f "$SUBS" ] || { echo "字幕が無い: $SUBS" >&2; exit 1; }
+  SUB_TMP=".sub_tmp.$$.ass"
+  case "$SUBS" in
+    *.ass) cp "$SUBS" "$SUB_TMP" ;;
+    *)
+      grep -q -- '-->' "$SUBS" || { echo "SRT形式ではない（--> が無い）: $SUBS" >&2; exit 1; }
+      node tools/srt2ass.js "$SUBS" "$SUB_SIZE" > "$SUB_TMP" || { echo "SRTの変換に失敗: $SUBS" >&2; exit 1; }
+      ;;
+  esac
+  trap 'rm -f "$SUB_TMP"' EXIT
+  echo "subtitles: $SUBS（サイズ ${SUB_SIZE}px）"
+fi
+
 # --- 事前チェック（映像/音声の有無と尺）------------------------------------
 inputs=(); vf=""; af=""; DURS=()
 i=0
-for c in "$@"; do
+for c in "${CLIPS[@]}"; do
   [ -f "$c" ] || { echo "クリップが無い: $c" >&2; exit 1; }
   kinds=$(ffprobe -v error -show_entries stream=codec_type -of csv=p=0 "$c" | sort -u | tr '\n' ' ')
   case "$kinds" in
@@ -56,7 +84,7 @@ for d in "${DURS[@]}"; do
   TOTAL=$(awk -v a="$TOTAL" -v b="$d" 'BEGIN{print a+b}')
 done
 TOTAL=$(awk -v t="$TOTAL" 'BEGIN{printf "%.3f", t}')
-FO=$(awk -v t="$TOTAL" 'BEGIN{printf "%.2f", t-1.7}')
+FADEOUT=$(awk -v t="$TOTAL" 'BEGIN{printf "%.2f", t-1.7}')
 
 # --- 尺の確認 -------------------------------------------------------------
 if awk -v t="$TOTAL" 'BEGIN{exit !(t>30)}'; then
@@ -88,15 +116,23 @@ fi
 vcat=""; for j in $(seq 0 $((i-1))); do vcat+="[v${j}]"; done
 acat=""; for j in $(seq 0 $((i-1))); do acat+="[a${j}]"; done
 
-FILTER="${vf}${af}${vcat}concat=n=${i}:v=1:a=0[v];${acat}concat=n=${i}:v=0:a=1[d0];"
+if [ -n "$SUB_TMP" ]; then
+  VOUT="[vsub]"
+  SUBCHAIN="[v]ass=${SUB_TMP}[vsub];"
+else
+  VOUT="[v]"
+  SUBCHAIN=""
+fi
+
+FILTER="${vf}${af}${vcat}concat=n=${i}:v=1:a=0[v];${SUBCHAIN}${acat}concat=n=${i}:v=0:a=1[d0];"
 FILTER+="[d0]loudnorm=I=-16:TP=-2:LRA=11[d];"
-FILTER+="[${i}:a]${ASTD},atrim=0:${TOTAL},asetpts=N/SR/TB,loudnorm=I=-30:TP=-6:LRA=11,afade=t=in:st=0:d=1.5,afade=t=out:st=${FO}:d=1.7[bg];"
+FILTER+="[${i}:a]${ASTD},atrim=0:${TOTAL},asetpts=N/SR/TB,loudnorm=I=-30:TP=-6:LRA=11,afade=t=in:st=0:d=1.5,afade=t=out:st=${FADEOUT}:d=1.7[bg];"
 FILTER+="[d][bg]amix=inputs=2:duration=first:normalize=0,aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
 
-echo "clips=$i  total=${TOTAL}s  output=${OUT}"
+echo "clips=$i  total=${TOTAL}s  output=${OUT}${SUB_TMP:+  (字幕あり)}"
 
 ffmpeg -hide_banner -loglevel error -y "${inputs[@]}" -filter_complex "${FILTER}" \
-  -map "[v]" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p \
+  -map "${VOUT}" -map "[a]" -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p \
   -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart "$OUT"
 
 ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$OUT"

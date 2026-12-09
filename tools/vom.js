@@ -33,6 +33,16 @@ switch (cmd) {
     else process.exit(1);
     break;
   }
+  case 'channel': {
+    const m = text.match(/navigation "チャンネル ([^"]+)/);
+    console.log(m ? m[1].replace(/(\s*•)+\s*$/, '') : '');
+    break;
+  }
+  case 'titles': {
+    const out = [...text.matchAll(/cell "([^"]{1,120}) を選択"/g)].map((m) => m[1]);
+    console.log([...new Set(out)].join('\n'));
+    break;
+  }
   case 'chip': {
     const m = text.match(/([^\n"]{0,40})として保存済み/) || text.match(/公開日: ?(\d{4}\/\d{2}\/\d{2})/);
     console.log(m ? m[0].trim().slice(0, 80) : '-');
