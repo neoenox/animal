@@ -248,7 +248,7 @@ Muse で生成した動画には字幕を入れず、編集工程で追加する
 - セリフのない部分に不要な字幕を出さない。
 - BGM・効果音は会話を邪魔しない範囲で使う。
 - 連結と BGM は `./publish.sh out/最終.mp4 --bgm BGM.mp3 --build-only clip1.mp4 ...` を使う（拡大・連結・BGM を台詞の-14dB・-14 LUFS に整える）。
-- アップロード手順は `upload-procedure.md`。Google 側の制限でファイル選択だけは手動。
+- アップロード手順は `upload-procedure.md`。ファイル選択は `tools/bsk-file-inject.js`（ページ内 fetch + DataTransfer）で自動化できる。`bsk upload` は Google 側で `Not allowed` になるため使わない。
 
 ## 12. 出力フォーマット
 
