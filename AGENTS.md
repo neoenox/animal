@@ -68,7 +68,9 @@
 
 ## アップロードの約束
 
-- チャンネルは **どうぶつ談義**（`?authuser=4`）。既定のログインは別アカウントなので毎回確認する。
+- チャンネルは **どうぶつ談義**（`?authuser=4`、チャンネルID `UCeNhmMKOe82xz28fPRCULYw`）。既定のログインは別アカウントなので毎回確認する。
+- bsk の拡張は Chrome の**プロファイル単位**。接続元のウィンドウを閉じると切れる。切れたら拡張を再読み込みし、`bsk daemon pair` のリンクを貼る。
+- 二重アップロード防止のため、`upload_youtube.sh` は公開チャンネルページから既存タイトルを取得して照合する。
 - タイトル書式: `（動物名）と（動物名） #Shorts`
 - 説明文の既定: `音楽：魔王魂「パピー」 https://maou.audio/bgm_piano06/ #Shorts #どうぶつ談義`
 - ファイル選択は `bsk upload` が使えない（Google 側で `Not allowed`）ため、`tools/bsk-file-inject.js` でページ内注入する。
