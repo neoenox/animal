@@ -40,6 +40,22 @@
 
 `build_shorts.sh` は最後に仕上がりを測り、-14±1 LUFS に入っていれば `検収: OK` を出す。
 
+## 結合前のチェック
+
+```bash
+./tools/check_clips.sh clip1.mp4 clip2.mp4 ...
+```
+
+クリップごとに 尺 / 頭の無音 / 末尾の無音 / LUFS を出し、次の基準で警告する。
+
+| 項目 | 基準 | 意味 |
+|---|---|---|
+| 頭の無音 | 0.5秒未満 | 冒頭で止まってもらえない（最大の離脱要因） |
+| 末尾の無音 | 1.0秒未満 | 次のクリップへつながらない（間延び） |
+| 尺 | 8秒±1.5秒 | テンポが崩れやすい |
+
+`build_shorts.sh` は既定で、頭の無音が0.6秒以上あるクリップを0.25秒残して自動で切る（`--no-trim-head` で無効）。
+
 ## 字幕（任意）
 
 `--sub` に SRT を渡すと焼き込む。
@@ -62,6 +78,8 @@ upload_youtube.sh   Studio 操作（bsk）でアップロード〜公開
 tools/file-server.js     動画をローカル配信
 tools/bsk-file-inject.js ページ内 fetch + DataTransfer で添付
 tools/vom.js             観測テキストから ref / URL を抜く
+tools/check_clips.sh     結合前のチェック（頭の間・末尾の無音・尺）
+tools/srt2ass.js         SRT -> ASS（1080x1920 前提）
 out/                出力（git 管理外）
 ```
 

@@ -21,12 +21,13 @@ fi
 command -v ffmpeg >/dev/null 2>&1 || { echo "ffmpeg が見つからない（PATH を確認）" >&2; exit 1; }
 command -v ffprobe >/dev/null 2>&1 || { echo "ffprobe が見つからない（PATH を確認）" >&2; exit 1; }
 
-SUBS=""; SUB_SIZE=64
+SUBS=""; SUB_SIZE=64; TRIM_HEAD=1; TRIM_MIN=0.60
 ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --sub) SUBS="${2:?}"; shift 2 ;;
     --sub-size) SUB_SIZE="${2:?}"; shift 2 ;;
+    --no-trim-head) TRIM_HEAD=0; shift ;;
     *) ARGS+=("$1"); shift ;;
   esac
 done
@@ -70,10 +71,29 @@ for c in "${CLIPS[@]}"; do
     *) echo "音声ストリームが無い: $c（無音トラックを入れるか、音声付きで再生成する）" >&2; exit 1 ;;
   esac
   d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$c")
+  lead=0
+  if [ "$TRIM_HEAD" = "1" ]; then
+    lead=$(ffmpeg -hide_banner -nostats -i "$c" -af silencedetect=noise=-35dB:d=0.4 -f null - 2>&1 \
+      | awk '/silence_start:/{l=$0; sub(/.*silence_start: */,"",l); split(l,a," "); if (a[1]+0==0) p=1}
+             /silence_end:/{l=$0; sub(/.*silence_end: */,"",l); split(l,a," "); if (p==1){print a[1]; p=0}}' | head -1)
+    [ -n "$lead" ] || lead=0
+    if awk -v l="$lead" -v m="$TRIM_MIN" 'BEGIN{exit !(l>=m)}'; then
+      lead=$(awk -v l="$lead" 'BEGIN{printf "%.2f", l-0.25}')
+      echo "  trim ${lead}s（頭の無音）: $(basename "$c")"
+    else
+      lead=0
+    fi
+  fi
+  d=$(awk -v d="$d" -v l="$lead" 'BEGIN{printf "%.3f", d-l}')
   DURS+=("$d")
   inputs+=(-i "$c")
-  vf+="[${i}:v]${SCALE}[v${i}];"
-  af+="[${i}:a]${ASTD}[a${i}];"
+  if [ "$lead" != "0" ]; then
+    vf+="[${i}:v]trim=start=${lead},setpts=PTS-STARTPTS,${SCALE}[v${i}];"
+    af+="[${i}:a]${ASTD},atrim=start=${lead},asetpts=PTS-STARTPTS[a${i}];"
+  else
+    vf+="[${i}:v]${SCALE}[v${i}];"
+    af+="[${i}:a]${ASTD}[a${i}];"
+  fi
   i=$((i+1))
 done
 [ -f "$BGM" ] || { echo "BGMが無い: $BGM" >&2; exit 1; }
