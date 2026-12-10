@@ -13,6 +13,8 @@ if (!src) {
   process.exit(2);
 }
 const fontSize = Number(sizeArg || 64);
+// 冒頭の1件だけ大きく出す（音声オフ視聴の離脱対策、Ask Studio 2026-12-10）
+const firstScale = Number(process.env.SUB_FIRST_SCALE || 1.25);
 
 const toAss = (t) => {
   const m = t.trim().match(/^(\d+):(\d{2}):(\d{2})[,.](\d{1,3})$/);
@@ -36,7 +38,8 @@ for (const block of text.split(/\n{2,}/)) {
     .replace(/\}/g, ')')
     .replace(/\n/g, '\\N');
   if (!body.trim()) continue;
-  events.push(`Dialogue: 0,${toAss(from)},${toAss(to)},Default,,0,0,0,,${body.trim()}`);
+  const prefix = events.length === 0 && firstScale > 1 ? `{\\fs${Math.round(fontSize * firstScale)}}` : '';
+  events.push(`Dialogue: 0,${toAss(from)},${toAss(to)},Default,,0,0,0,,${prefix}${body.trim()}`);
 }
 
 const header = `[Script Info]
