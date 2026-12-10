@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# 分割クリップを YouTube Shorts 用に仕上げる（連結 + BGM + ラウドネス + 任意で字幕）
+# 分割クリップを YouTube Shorts 用に仕上げる（無音トリム + 連結 + BGM + ラウドネス + 任意で字幕）
 #
 #   ./build_shorts.sh out/最終.mp4 bgm.mp3 clip1.mp4 clip2.mp4 ...
 #   ./build_shorts.sh out/最終.mp4 bgm.mp3 --sub subs.srt clip1.mp4 clip2.mp4 ...
 #
+# 既定で、頭の無音（0.6秒以上）と末尾の無音（1.0秒以上）を切る。--no-trim-head / --no-trim-tail で無効化。
 # 出力: 1080x1920 / 24fps / 48kHz ステレオ / 台詞 -16 LUFS 基準 / BGM は台詞の14dB下 / 仕上げ -14 LUFS
-# 尺: 15〜30秒が基準。超えたら警告し「どの1本を外すと収まるか」だけ出す（勝手には削らない）。
 set -euo pipefail
 
 # ffmpeg / ffprobe が PATH に無い場合の保険（WinGet で入れた既定の場所）
@@ -21,13 +21,16 @@ fi
 command -v ffmpeg >/dev/null 2>&1 || { echo "ffmpeg が見つからない（PATH を確認）" >&2; exit 1; }
 command -v ffprobe >/dev/null 2>&1 || { echo "ffprobe が見つからない（PATH を確認）" >&2; exit 1; }
 
-SUBS=""; SUB_SIZE=64; TRIM_HEAD=1; TRIM_MIN=0.60
+SUBS=""; SUB_SIZE=64
+TRIM_HEAD=1; TRIM_HEAD_MIN=0.60; TRIM_HEAD_KEEP=0.25
+TRIM_TAIL=1; TRIM_TAIL_MIN=1.00; TRIM_TAIL_KEEP=0.40
 ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     --sub) SUBS="${2:?}"; shift 2 ;;
     --sub-size) SUB_SIZE="${2:?}"; shift 2 ;;
     --no-trim-head) TRIM_HEAD=0; shift ;;
+    --no-trim-tail) TRIM_TAIL=0; shift ;;
     *) ARGS+=("$1"); shift ;;
   esac
 done
@@ -36,6 +39,7 @@ OUT="${ARGS[0]:?output path}"; BGM="${ARGS[1]:?bgm path}"
 CLIPS=("${ARGS[@]:2}")
 [ ${#CLIPS[@]} -ge 1 ] || { echo "クリップを1本以上指定する" >&2; exit 1; }
 
+MAX_SEC="${MAX_SEC:-40}"
 W=1080; H=1920; FPS=24
 SCALE="scale=${W}:${H}:flags=lanczos,unsharp=5:5:0.5:5:5:0.0,setsar=1,fps=${FPS}"
 ASTD="aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo"
@@ -56,6 +60,22 @@ if [ -n "$SUBS" ]; then
   echo "subtitles: $SUBS（サイズ ${SUB_SIZE}px）"
 fi
 
+# 頭の無音の長さ（silencedetect のログから拾う）
+lead_silence() {
+  awk '
+    /silence_start:/ { l=$0; sub(/.*silence_start: */, "", l); split(l, a, " "); if (a[1]+0 == 0) p=1 }
+    /silence_end:/   { l=$0; sub(/.*silence_end: */, "", l);   split(l, a, " "); if (p == 1) { print a[1]; p=0 } }
+  ' | head -1
+}
+
+# 末尾の無音の長さ
+tail_silence() {
+  awk -v d="$1" '
+    /silence_start:/ { l=$0; sub(/.*silence_start: */, "", l); split(l, a, " "); last=a[1] }
+    END { if (last != "") { x=d-last; if (x > 0) printf "%.2f", x; else print "0" } else print "0" }
+  '
+}
+
 # --- 事前チェック（映像/音声の有無と尺）------------------------------------
 inputs=(); vf=""; af=""; DURS=()
 i=0
@@ -70,26 +90,39 @@ for c in "${CLIPS[@]}"; do
     *audio*) ;;
     *) echo "音声ストリームが無い: $c（無音トラックを入れるか、音声付きで再生成する）" >&2; exit 1 ;;
   esac
-  d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$c")
-  lead=0
+
+  src=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$c")
+  lead=0; tailcut=0
+  sd=$(ffmpeg -hide_banner -nostats -i "$c" -af silencedetect=noise=-35dB:d=0.4 -f null - 2>&1 || true)
+
   if [ "$TRIM_HEAD" = "1" ]; then
-    lead=$(ffmpeg -hide_banner -nostats -i "$c" -af silencedetect=noise=-35dB:d=0.4 -f null - 2>&1 \
-      | awk '/silence_start:/{l=$0; sub(/.*silence_start: */,"",l); split(l,a," "); if (a[1]+0==0) p=1}
-             /silence_end:/{l=$0; sub(/.*silence_end: */,"",l); split(l,a," "); if (p==1){print a[1]; p=0}}' | head -1)
+    lead=$(printf '%s\n' "$sd" | lead_silence)
     [ -n "$lead" ] || lead=0
-    if awk -v l="$lead" -v m="$TRIM_MIN" 'BEGIN{exit !(l>=m)}'; then
-      lead=$(awk -v l="$lead" 'BEGIN{printf "%.2f", l-0.25}')
-      echo "  trim ${lead}s（頭の無音）: $(basename "$c")"
+    if awk -v l="$lead" -v m="$TRIM_HEAD_MIN" 'BEGIN{exit !(l>=m)}'; then
+      lead=$(awk -v l="$lead" -v k="$TRIM_HEAD_KEEP" 'BEGIN{printf "%.2f", l-k}')
     else
       lead=0
     fi
   fi
-  d=$(awk -v d="$d" -v l="$lead" 'BEGIN{printf "%.3f", d-l}')
+
+  if [ "$TRIM_TAIL" = "1" ]; then
+    t=$(printf '%s\n' "$sd" | tail_silence "$src")
+    if awk -v t="$t" -v m="$TRIM_TAIL_MIN" 'BEGIN{exit !(t>=m)}'; then
+      tailcut=$(awk -v t="$t" -v k="$TRIM_TAIL_KEEP" 'BEGIN{printf "%.2f", t-k}')
+    fi
+  fi
+
+  if [ "$lead" != "0" ] || [ "$tailcut" != "0" ]; then
+    echo "  trim 頭${lead}s / 末尾${tailcut}s: $(basename "$c")"
+  fi
+
+  d=$(awk -v s="$src" -v l="$lead" -v t="$tailcut" 'BEGIN{printf "%.3f", s-l-t}')
   DURS+=("$d")
   inputs+=(-i "$c")
-  if [ "$lead" != "0" ]; then
-    vf+="[${i}:v]trim=start=${lead},setpts=PTS-STARTPTS,${SCALE}[v${i}];"
-    af+="[${i}:a]${ASTD},atrim=start=${lead},asetpts=PTS-STARTPTS[a${i}];"
+  if [ "$lead" != "0" ] || [ "$tailcut" != "0" ]; then
+    endsrc=$(awk -v s="$src" -v t="$tailcut" 'BEGIN{printf "%.3f", s-t}')
+    vf+="[${i}:v]trim=start=${lead}:end=${endsrc},setpts=PTS-STARTPTS,${SCALE}[v${i}];"
+    af+="[${i}:a]${ASTD},atrim=start=${lead}:end=${endsrc},asetpts=PTS-STARTPTS[a${i}];"
   else
     vf+="[${i}:v]${SCALE}[v${i}];"
     af+="[${i}:a]${ASTD}[a${i}];"
@@ -107,9 +140,9 @@ TOTAL=$(awk -v t="$TOTAL" 'BEGIN{printf "%.3f", t}')
 FADEOUT=$(awk -v t="$TOTAL" 'BEGIN{printf "%.2f", t-1.7}')
 
 # --- 尺の確認 -------------------------------------------------------------
-if awk -v t="$TOTAL" 'BEGIN{exit !(t>30)}'; then
+if awk -v t="$TOTAL" -v m="$MAX_SEC" 'BEGIN{exit !(t>m)}'; then
   {
-    echo "警告: ${TOTAL}s は仕様の上限30秒を超えている（クリップは削っていない）。"
+    echo "警告: ${TOTAL}s は上限${MAX_SEC}秒を超えている（クリップは削っていない）。"
     n=0
     for d in "${DURS[@]}"; do
       n=$((n+1))
@@ -120,8 +153,8 @@ if awk -v t="$TOTAL" 'BEGIN{exit !(t>30)}'; then
     for d in "${DURS[@]}"; do
       n=$((n+1))
       rem=$(awk -v t="$TOTAL" -v x="$d" 'BEGIN{printf "%.2f", t-x}')
-      if awk -v r="$rem" 'BEGIN{exit !(r<=30)}'; then
-        printf '  案: %d本目を外すと %ss（30秒以内）\n' "$n" "$rem"
+      if awk -v r="$rem" -v m="$MAX_SEC" 'BEGIN{exit !(r<=m)}'; then
+        printf '  案: %d本目を外すと %ss（${MAX_SEC}秒以内）\n' "$n" "$rem"
         found=1
       fi
     done
