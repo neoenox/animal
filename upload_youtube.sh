@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-FILE=""; TITLE=""; DESC=""; PRIVACY="public"; AUTHUSER=4; STOP_AFTER_INJECT=0; PORT=8765; FORCE=0; PRECHECK_ONLY=0; CHANNEL="どうぶつ談義"
+FILE=""; TITLE=""; DESC=""; PRIVACY="public"; AUTHUSER=4; STOP_AFTER_INJECT=0; PORT=8765; FORCE=0; PRECHECK_ONLY=0; CHANNEL="どうぶつ談義"; CHANNEL_ID="UCeNhmMKOe82xz28fPRCULYw"
 while [ $# -gt 0 ]; do
   case "$1" in
     --title) TITLE="${2:?}"; shift 2 ;;
@@ -20,6 +20,7 @@ while [ $# -gt 0 ]; do
     --port) PORT="${2:?}"; shift 2 ;;
     --force) FORCE=1; shift ;;
     --channel) CHANNEL="${2:?}"; shift 2 ;;
+    --channel-id) CHANNEL_ID="${2:?}"; shift 2 ;;
     --precheck-only) PRECHECK_ONLY=1; shift ;;
     --stop-after-inject) STOP_AFTER_INJECT=1; shift ;;
     -*) echo "unknown option: $1" >&2; exit 2 ;;
@@ -102,17 +103,18 @@ elif [ "$CHANNEL" != "-" ] && [ "$(printf '%s' "$CHNAME" | tr -d '[:space:]')" !
 fi
 
 # --- 既存タイトルとの重複チェック（二重アップロード防止）-------------------
-ST=$(ref 'tab "ショート"')
-if [ -n "$ST" ]; then
-  click "$ST"
-  obs
-  EXIST=$(node tools/vom.js "$VOM" titles)
-  if [ -n "$EXIST" ] && grep -Fxq "$TITLE" <<< "$EXIST"; then
+# Studio の一覧はタブ切替が不安定なので、公開チャンネルページから拾う（認証不要）
+EXIST=$(curl -sL "https://www.youtube.com/channel/${CHANNEL_ID}/shorts" -H "Accept-Language: ja" 2>/dev/null \
+  | node tools/titles.js 2>/dev/null || true)
+if [ -z "$EXIST" ]; then
+  echo "注意: 既存タイトルを取得できず重複チェックを省略した（--channel-id を確認）" >&2
+else
+  echo "   既存ショート: $(printf '%s\n' "$EXIST" | grep -c .) 件"
+  if grep -Fxq "$TITLE" <<< "$EXIST"; then
     echo "同じタイトルの動画が既にある: $TITLE" >&2
     echo "二重アップロードを避けるため中止した（意図的なら --force）" >&2
     [ "$FORCE" = "1" ] || exit 1
   fi
-  echo "   既存ショート: $(printf '%s' "$EXIST" | wc -l) 件"
 fi
 
 [ "$PRECHECK_ONLY" = "1" ] && { echo "== precheck-only で終了"; exit 0; }
