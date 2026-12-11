@@ -1,12 +1,12 @@
 =====================================================================
-第5回「ゆきの日」 Google Flow プロンプト（Omni 1.2 Flash / 360p / 9:16）
+第5回「ゆきの日」 Google Flow プロンプト（Omni 1.2 Flash / 9:16 / 納品1080×1920）
 ルール: flow-prompt-rules.md（1カット1話者・単体アップ・口閉じ基準画像・鳴き声禁止）
 台本: episode-05.md
 =====================================================================
 
 ■ 設定
 - モデル: Omni 1.2 Flash
-- 解像度: 360p（ネイティブ）／アスペクト比: 9:16 ／ 1カット 6〜8秒
+- 解像度: 生成は 720p（720×1280）優先・360p は最低限／納品 1080×1920／アスペクト比: 9:16 ／ 1カット 6〜8秒
 - 話者: 1カットにつき1匹だけ。2匹を同じフレームに入れない
 - カット尺: 1=7s / 2=6s / 3=7s / 4=8s / 5=8s（合計36秒）
 
@@ -28,7 +28,7 @@ Both animals have closed mouths and closed lips, no open mouths, no teeth, no sp
 【CUT 1】柴犬「タマ！ ゆきだよ！ いっしょに いこう！」（7秒 / 冒頭の見どころ）
 =====================================================================
 [Format & Style]
-Photorealistic vertical video, 9:16 aspect ratio, 360p native generation resolution (Model: Omni 1.2 Flash), 7 seconds duration, cinematic live-action animal comedy short. Detailed fur texture, authentic animal anatomy, warm soft indoor light, shallow depth of field.
+Photorealistic vertical video, 9:16 vertical, 1080x1920 delivery framing, highest available generation resolution (720p=720x1280 preferred, 360p=360x640 minimum), (Model: Omni 1.2 Flash), 7 seconds duration, cinematic live-action animal comedy short. Detailed fur texture, authentic animal anatomy, warm soft indoor light, shallow depth of field.
 
 [Reference Materials]
 - Character Reference: Shiba (adult male Shiba Inu, cream-orange fur, pricked ears, black nose, curled tail) — the registered ingredient image.
@@ -55,7 +55,7 @@ Static eye-level close-up, very slight handheld breathing. No text, no subtitles
 【CUT 2】猫「ゆきの ひは、 さんぽ なし。」（6秒）
 =====================================================================
 [Format & Style]
-Photorealistic vertical video, 9:16 aspect ratio, 360p native generation resolution (Model: Omni 1.2 Flash), 6 seconds duration, cinematic live-action animal comedy short. Detailed fur texture, authentic animal anatomy, warm soft indoor light, shallow depth of field.
+Photorealistic vertical video, 9:16 vertical, 1080x1920 delivery framing, highest available generation resolution (720p=720x1280 preferred, 360p=360x640 minimum), (Model: Omni 1.2 Flash), 6 seconds duration, cinematic live-action animal comedy short. Detailed fur texture, authentic animal anatomy, warm soft indoor light, shallow depth of field.
 
 [Reference Materials]
 - Character Reference: Tama (adult calico cat, white/orange/black patches, green eyes, pink nose) — the registered ingredient image.
@@ -82,7 +82,7 @@ Static eye-level close-up, no zoom. No text, no subtitles, no captions, no water
 【CUT 3】柴犬「なんで！？ まだ いちども いってない！」（7秒）
 =====================================================================
 [Format & Style]
-Photorealistic vertical video, 9:16 aspect ratio, 360p native generation resolution (Model: Omni 1.2 Flash), 7 seconds duration, cinematic live-action animal comedy short. Detailed fur texture, authentic animal anatomy, warm soft indoor light, shallow depth of field.
+Photorealistic vertical video, 9:16 vertical, 1080x1920 delivery framing, highest available generation resolution (720p=720x1280 preferred, 360p=360x640 minimum), (Model: Omni 1.2 Flash), 7 seconds duration, cinematic live-action animal comedy short. Detailed fur texture, authentic animal anatomy, warm soft indoor light, shallow depth of field.
 
 [Reference Materials]
 - Character Reference: Shiba (same Shiba Inu individual as the ingredient image).
@@ -109,7 +109,7 @@ Static eye-level close-up. No text, no subtitles, no captions, no watermarks, no
 【CUT 4】猫「ゆきも あめも、 とけたら おなじ。 ぬれる。」（8秒 / オチの直前）
 =====================================================================
 [Format & Style]
-Photorealistic vertical video, 9:16 aspect ratio, 360p native generation resolution (Model: Omni 1.2 Flash), 8 seconds duration, cinematic live-action animal comedy short. Detailed fur texture, authentic animal anatomy, warm soft indoor light, shallow depth of field.
+Photorealistic vertical video, 9:16 vertical, 1080x1920 delivery framing, highest available generation resolution (720p=720x1280 preferred, 360p=360x640 minimum), (Model: Omni 1.2 Flash), 8 seconds duration, cinematic live-action animal comedy short. Detailed fur texture, authentic animal anatomy, warm soft indoor light, shallow depth of field.
 
 [Reference Materials]
 - Character Reference: Tama (same calico cat individual as the ingredient image).
@@ -136,7 +136,7 @@ Static eye-level close-up, no zoom. No text, no subtitles, no captions, no water
 【CUT 5】柴犬「…きょうは、 いえで ねる。」（8秒 / オチ）
 =====================================================================
 [Format & Style]
-Photorealistic vertical video, 9:16 aspect ratio, 360p native generation resolution (Model: Omni 1.2 Flash), 8 seconds duration, cinematic live-action animal comedy short. Detailed fur texture, authentic animal anatomy, warm soft indoor light, shallow depth of field.
+Photorealistic vertical video, 9:16 vertical, 1080x1920 delivery framing, highest available generation resolution (720p=720x1280 preferred, 360p=360x640 minimum), (Model: Omni 1.2 Flash), 8 seconds duration, cinematic live-action animal comedy short. Detailed fur texture, authentic animal anatomy, warm soft indoor light, shallow depth of field.
 
 [Reference Materials]
 - Character Reference: Shiba (same Shiba Inu individual as the ingredient image).
