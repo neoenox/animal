@@ -6,8 +6,7 @@
 ## 1. 生成モデル・出力設定の固定仕様
 
 - **使用モデル:** Omni 1.2 Flash
-- **生成解像度:** 生成は **720p（720×1280）を優先**、360p は最低限。**納品は 1080×1920**（アップスケールは編集工程で行う）
-  - 2026-12-11 追記: 360p のままでは縦型の毛並みが潰れるため、720p が選べるなら 720p を使う。
+- **生成解像度:** **360p（360×640）で生成**し、**1080×1920 へは編集工程でアップコンバート**する（ネイティブ生成解像度として明記する）
 - **アスペクト比:** 9:16（縦型）
 - **音声参照の制約:** 素材参照時は「1クリップにつき単一話者の声参照のみ」を前提に設計する。
 
@@ -20,8 +19,9 @@
 2. **基準画像の「口閉じ（mouth closed）」指定**
    - Ingredients 用の基準画像は必ず `mouth closed`。口が開いた画像を基準にすると無音時も口が開きっぱなしになる。
 3. **2キャラ同時生成＋トリミングで環境を統一**
-   - 基準画像は**16:9の1枚に2キャラを左右に並べて同時生成**し、左半分・右半分を9:16にトリミングして登録する。
+   - 基準画像は**9:8 の1枚に2キャラを左右に並べて同時生成**し、左半分・右半分を切り出して9:16として登録する。
      照明・背景色・家具の質感が100%一致する。
+   - **幾何の注意**: 16:9 を左右半分に割ると 8:9 になり 9:16 にならない。9:16 を2枚並べた比率は 9:8（例: 1152×1024 → 各 576×1024）。16:9 で生成された場合は、各半分を中央の 9:16 で切り抜いて横を捨てる。
 4. **冒頭の余計な鳴き声（SE）の防止**
    - 動物はセリフ直前に「ミャー」「ピー」等を生成しやすい。口パク制御欄に
      `Silent start without extra animal noises / meowing / screeches.` を必ず明記する。
@@ -45,7 +45,7 @@
 
 ```text
 [Format & Style]
-Photorealistic vertical video, 9:16 vertical, 1080x1920 delivery framing, highest available generation resolution (720p=720x1280 preferred, 360p=360x640 minimum), (Model: Omni 1.2 Flash), [Duration] seconds duration, cinematic live-action animal comedy short. Detailed fur/feather texture, authentic animal anatomy, [Lighting details], shallow depth of field.
+Photorealistic vertical video, 9:16 vertical, 360p native generation resolution (360x640, Model: Omni 1.2 Flash); final delivery is 1080x1920 after upscale in edit, [Duration] seconds duration, cinematic live-action animal comedy short. Detailed fur/feather texture, authentic animal anatomy, [Lighting details], shallow depth of field.
 
 [Reference Materials]
 - Character Reference: [Character Name & exact physical traits].
@@ -70,6 +70,6 @@ Natural [animal species] jaw/beak/muzzle movement strictly synchronized with the
 
 ## 5. このリポジトリの工程との接続
 
-- 生成側の出力は **9:16・720p優先（最低360p）/ 1カット1話者**。こちらの `build_shorts.sh` が 1080×1920 へ拡大し、BGMとラウドネスを整える。
+- 生成側の出力は **360p（360×640）/ 9:16 / 1カット1話者**。こちらの `build_shorts.sh` が 1080×1920 へ拡大し、BGMとラウドネスを整える。
 - 1カット1話者なので、**カットの切り替わり＝話者の切り替わり**。結合順は台本の会話順そのまま。
 - 1カットあたりの無音（前後0.5〜1秒）は、`build_shorts.sh` の頭・末尾トリム（頭0.6秒以上／末尾1.0秒以上）で詰める。

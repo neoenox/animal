@@ -1,11 +1,11 @@
 =====================================================================
-第5回「ゆきの日」 一括プロンプト（Omni 1.2 Flash / 9:16 / 納品1080×1920 / 5カット = 36秒）
+第5回「ゆきの日」 一括プロンプト（Omni 1.2 Flash / 360p / 9:16 / 5カット = 36秒）
 ルール: flow-prompt-rules.md（1カット1話者・単体アップ・口閉じ基準画像・鳴き声禁止）
 この1回の依頼で CUT 1〜5 を順に生成し、最後に 1→2→3→4→5 で連結する。
 =====================================================================
 
 【全カット共通】
-- 形式: 9:16縦型 / 納品 1080×1920 / 生成は 720p（720×1280）を優先、360p は最低限（Model: Omni 1.2 Flash）/ フォトリアル実写の動物コメディ / 毛並みと解剖の正確さ / 浅い被写界深度
+- 形式: 9:16縦型 / **360p（360×640）で生成**（Model: Omni 1.2 Flash）/ 1080×1920 への拡大は編集工程/ フォトリアル実写の動物コメディ / 毛並みと解剖の正確さ / 浅い被写界深度
 - 舞台: 暖かいリビング。木のベンチ、左に大きな窓（外は雪）。左からの暖色の自然光。**5カットすべて同一の部屋・同一の光**
 - 柴犬（Shiba）: 成犬オス。クリーム〜オレンジの毛、立ち耳、黒い鼻、巻き尾。声は成人男性・中音・明るく早口。声は全カット固定
 - 猫（タマ）: 成猫。白・オレンジ・黒の三毛、緑の目、ピンクの鼻。声は成人男性・低音・平坦でマイペース。声は全カット固定
@@ -16,8 +16,8 @@
 - カット内でカメラを切り替えない（1カット1ショット）
 
 【基準画像（Ingredients）】
-16:9の1枚に2匹を左右に並べて同時生成し、右半分＝猫、左半分＝柴犬を9:16に切り抜いて登録する。両方とも mouth closed を厳守する。
-Prompt: Photorealistic 16:9 image, eye level, a warm living room with a wooden bench and a large window on the left showing falling snow outside, soft warm window light from the left, detailed fur texture. Two animals sit side by side on the bench facing the camera, both with mouth closed. Left: an adult Shiba Inu with cream-orange fur, pricked ears, black nose, curled tail. Right: an adult calico cat with white, orange and black patches, green eyes, whiskers. No open mouths, no teeth, no speaking, no text, no watermark, no human hands, no other animals.
+**9:8**（左右半分がちょうど9:16になる比率）の1枚に2匹を左右に並べて同時生成し、右半分＝猫、左半分＝柴犬を切り抜いて登録する。両方とも mouth closed を厳守する。16:9で生成された場合は左右を中央の9:16で切り抜く。
+Prompt: Photorealistic image, 9:8 aspect ratio (two 9:16 frames side by side), eye level, a warm living room with a wooden bench and a large window on the left showing falling snow outside, soft warm window light from the left, detailed fur texture. Two animals sit side by side on the bench facing the camera, both with mouth closed. Left: an adult Shiba Inu with cream-orange fur, pricked ears, black nose, curled tail. Right: an adult calico cat with white, orange and black patches, green eyes, whiskers. No open mouths, no teeth, no speaking, no text, no watermark, no human hands, no other animals.
 
 
 ---------------------------------------------------------------------
