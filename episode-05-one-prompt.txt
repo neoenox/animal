@@ -16,8 +16,10 @@
 - カット内でカメラを切り替えない（1カット1ショット）
 
 【基準画像（Ingredients）】
-**9:8**（左右半分がちょうど9:16になる比率）の1枚に2匹を左右に並べて同時生成し、右半分＝猫、左半分＝柴犬を切り抜いて登録する。両方とも mouth closed を厳守する。16:9で生成された場合は左右を中央の9:16で切り抜く。
-Prompt: Photorealistic image, 9:8 aspect ratio (two 9:16 frames side by side), eye level, a warm living room with a wooden bench and a large window on the left showing falling snow outside, soft warm window light from the left, detailed fur texture. Two animals sit side by side on the bench facing the camera, both with mouth closed. Left: an adult Shiba Inu with cream-orange fur, pricked ears, black nose, curled tail. Right: an adult calico cat with white, orange and black patches, green eyes, whiskers. No open mouths, no teeth, no speaking, no text, no watermark, no human hands, no other animals.
+**1:1（正方形）**の1枚に2匹を左右に並べて同時生成する（Nano Banana 3 は 9:8 非対応。1:1 か 16:9 のみ）。
+左右の各半分は 1:2 の縦長になるので、**上下を少しだけ切って 9:16 に整形**する（切り抜きは編集側で行う。16:9 で生成した場合は各半分の中央を 9:16 で切り抜く）。
+両方とも mouth closed を厳守する。
+Prompt: Photorealistic image, 1:1 square aspect ratio, two animals side by side, eye level, a warm living room with a wooden bench and a large window on the left showing falling snow outside, soft warm window light from the left, detailed fur texture. Two animals sit side by side on the bench facing the camera, each centered in its own half of the frame, both with mouth closed. Left: an adult Shiba Inu with cream-orange fur, pricked ears, black nose, curled tail. Right: an adult calico cat with white, orange and black patches, green eyes, whiskers. No open mouths, no teeth, no speaking, no text, no watermark, no human hands, no other animals.
 
 
 ---------------------------------------------------------------------
