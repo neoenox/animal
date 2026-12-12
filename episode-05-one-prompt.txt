@@ -1,92 +1,68 @@
 =====================================================================
-第5回「ゆきの日」 一括プロンプト
-Omni 1.2 Flash ／ 動画は 360×640（9:16）／ 1カット1話者 ／ 5カット = 36秒
+第5回「ゆきの日」 一括プロンプト（Omni 1.2 Flash / 360×640 / 9:16 / 5カット = 36秒）
+基準画像なし。1回の依頼で CUT 1〜5 を順に生成し、1→2→3→4→5 で連結する。
 =====================================================================
 
-■ 全体の解像度（明記）
-- 基準画像（画像モデル: Nano Banana 3）: **1:1・1024×1024**（1536×1536 でも可）
-  → 左右に切り分けると各 **512×1024**（1:2）→ 上下を約11%削って **512×910（9:16）** にして Ingredients に登録
-- 動画（動画モデル: Omni 1.2 Flash）: **360×640（9:16）でネイティブ生成**
-  → 最終納品は **1080×1920**（拡大は編集工程で行う）
-
-■ 手順
-1. 画像モデルで基準画像を1枚生成（下の【基準画像】）→ 左右を 9:16 に切り抜いて2枚にする（切り抜きは編集側で実施）
-2. 動画モデルで CUT 1〜5 を生成（下の CUT 1〜5）
-3. 連結は編集側（1→2→3→4→5）。Flow の SceneBuilder は不要
-
-
-=====================================================================
-【基準画像】画像モデル（Nano Banana 3）用 / 1:1・1024×1024 / 9:8は非対応
-=====================================================================
-Photorealistic image, 1:1 square aspect ratio, 1024x1024 pixels, eye level, a warm living room with a wooden bench and a large window on the left showing falling snow outside, soft warm window light from the left, detailed fur texture.
-
-Two animals sit side by side on the bench facing the camera, each centered in its own half of the frame, both with mouth closed. Left half: an adult Shiba Inu with cream-orange fur, pricked triangular ears, black nose, curled tail, calm alert eyes. Right half: an adult calico cat with white, orange and black patches, green eyes, whiskers, mouth closed.
-
-Both animals have closed mouths and closed lips, no open mouths, no teeth, no speaking. Same lighting and same background for both. No text, no watermark, no human hands, no other animals.
-
-
-=====================================================================
-【全カット共通】動画モデル（Omni 1.2 Flash）用
-=====================================================================
-- 形式: 9:16縦型 / **360×640（360p）で生成**（Model: Omni 1.2 Flash）/ 1080×1920 への拡大は編集工程 / フォトリアル実写の動物コメディ / 毛並みと解剖の正確さ / 浅い被写界深度
-- 舞台: 暖かいリビング。木のベンチ、左に大きな窓（外は雪）。左からの暖色の自然光。**5カットすべて同一の部屋・同一の光**
-- 柴犬（Shiba）: 成犬オス。クリーム〜オレンジの毛、立ち耳、黒い鼻、巻き尾。声は成人男性・中音・明るく早口。声は全カット固定
-- 猫（タマ）: 成猫。白・オレンジ・黒の三毛、緑の目、ピンクの鼻。声は成人男性・低音・平坦でマイペース。声は全カット固定
-- **1カットにつき1匹だけ。2匹を同じフレームに入れない。** 各カットに `Only [話者] is in frame. Never show both animals in the same frame.` を明記
+【全カット共通】
+- モデル: Omni 1.2 Flash ／ 解像度: 360×640（9:16 縦型・360p ネイティブ）／ 納品: 1080×1920（拡大は編集工程）
+- 映像: フォトリアル実写の動物コメディ。毛並みと解剖の正確さ。浅い被写界深度。カット内でカメラを切り替えない
+- 舞台: 暖かいリビング。木のベンチ、左に大きな窓（外は雪）。左からの暖色の自然光。5カットすべて同一の部屋・同一の光
+- 柴犬（Shiba）: 成犬オス。クリーム〜オレンジの毛、立ち耳、黒い鼻、巻き尾。全カット同一の個体。声は成人男性・中音・明るく早口
+- 猫（タマ）: 成猫。白・オレンジ・黒の三毛、緑の目、ピンクの鼻、白い口元。全カット同一の個体。声は成人男性・低音・平坦でマイペース
+- 1カットにつき1匹だけ。2匹を同じフレームに入れない
 - 発話者だけが口と顎を動かす。無音時は口を完全に閉じる
-- **セリフ冒頭に余計な鳴き声（ワン／ニャー／唸り／鼻息）を入れない**
+- セリフ冒頭に余計な鳴き声（ワン／ニャー／唸り／鼻息）を入れない
 - 画面に文字・字幕・テロップ・ロゴ・透かし・アニメ・3D・服・人間の手を入れない
-- カット内でカメラを切り替えない（1カット1ショット）
 
 
 ---------------------------------------------------------------------
 CUT 1（7秒・冒頭の見どころ）— 柴犬
 ---------------------------------------------------------------------
-Framing: tight close-up of the Shiba Inu, eye level, static with a very slight handheld breathing. Only the Shiba Inu is in frame. Never show both animals in the same frame.
+Tight close-up of the Shiba Inu (adult male, cream-orange fur, pricked ears, black nose, curled tail). Only the Shiba Inu is in frame. Never show both animals in the same frame. Eye level, static with very slight handheld breathing.
 Action: it stands with front paws on the window sill, tail wagging fast, ears pricked, looking out at the falling snow, then turns its head toward the camera.
 Dialogue: Speaker: Shiba Inu (excited, calling out). Japanese Line: "タマ！ ゆきだよ！ いっしょに いこう！"
 Lip-sync: natural dog jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without barking, whining or growls. Ends with the mouth closed.
-Camera: static close-up, no zoom, no cut. Output 9:16 vertical at 360x640, 7 seconds.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
 
 
 ---------------------------------------------------------------------
 CUT 2（6秒）— 猫
 ---------------------------------------------------------------------
-Framing: medium close-up of the calico cat, eye level, static. Only the cat is in frame. Never show both animals in the same frame.
+Medium close-up of the calico cat (adult, white/orange/black patches, green eyes, pink nose). Only the cat is in frame. Never show both animals in the same frame. Eye level, static.
 Action: it sits perfectly still on the bench, eyes half closed, tail tip flicking once, and speaks without turning its head.
 Dialogue: Speaker: Tama the cat (flat, matter-of-fact). Japanese Line: "ゆきの ひは、 さんぽ なし。"
 Lip-sync: natural cat jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without meowing, purring or hissing. Ends with the mouth fully closed and a slow blink.
-Camera: static close-up, no zoom, no cut. Output 9:16 vertical at 360x640, 6 seconds.
+Output 9:16 vertical at 360x640, 6 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
 
 
 ---------------------------------------------------------------------
 CUT 3（7秒）— 柴犬
 ---------------------------------------------------------------------
-Framing: tight close-up of the Shiba Inu, eye level, static. Only the Shiba Inu is in frame. Never show both animals in the same frame.
+Tight close-up of the Shiba Inu (same individual as CUT 1). Only the Shiba Inu is in frame. Never show both animals in the same frame. Eye level, static.
 Action: its ears flick back, head tilts slightly, eyebrows lift, chest puffs as it protests toward the camera.
 Dialogue: Speaker: Shiba Inu (indignant, almost shouting). Japanese Line: "なんで！？ まだ いちども いってない！"
 Lip-sync: natural dog jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without barking or whining. Ends with the mouth closed and ears still folded back.
-Camera: static close-up, no zoom, no cut. Output 9:16 vertical at 360x640, 7 seconds.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
 
 
 ---------------------------------------------------------------------
 CUT 4（8秒・オチの直前）— 猫
 ---------------------------------------------------------------------
-Framing: tight close-up of the cat, eye level, static. Only the cat is in frame. Never show both animals in the same frame.
+Tight close-up of the calico cat (same individual as CUT 2). Only the cat is in frame. Never show both animals in the same frame. Eye level, static.
 Action: it looks straight into the camera with a completely flat expression, one ear rotating slightly, then closes its eyes for a beat before finishing the line.
 Dialogue: Speaker: Tama the cat (deadpan, like stating a fact). Japanese Line: "ゆきも あめも、 とけたら おなじ。 ぬれる。"
 Lip-sync: natural cat jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without meowing or purring. Ends with the mouth fully closed and eyes closed.
-Camera: static close-up, no zoom, no cut. Output 9:16 vertical at 360x640, 8 seconds.
+Output 9:16 vertical at 360x640, 8 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
 
 
 ---------------------------------------------------------------------
 CUT 5（8秒・オチ）— 柴犬
 ---------------------------------------------------------------------
-Framing: medium close-up of the Shiba Inu, eye level. Only the Shiba Inu is in frame. Never show both animals in the same frame.
-Action: its ears drop, it exhales, delivers the line flatly, then slowly lowers itself into a lying pose on the bench and closes its eyes.
+Medium close-up of the Shiba Inu (same individual as CUT 1). Only the Shiba Inu is in frame. Never show both animals in the same frame. Eye level.
+Action: its ears drop, it exhales, delivers the line flatly, then slowly lowers itself into a lying pose on the bench and closes its eyes. Slight tilt-down follows the dog, then static.
 Dialogue: Speaker: Shiba Inu (resigned, quiet). Japanese Line: "…きょうは、 いえで ねる。"
 Lip-sync: natural dog jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without barking, sighing sounds or whining. Ends with the mouth closed, head resting on the paws.
-Camera: slight tilt-down following the dog into the lying pose, then static. No cut. Output 9:16 vertical at 360x640, 8 seconds.
+Output 9:16 vertical at 360x640, 8 seconds. No cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
 
 
 =====================================================================
@@ -95,6 +71,6 @@ Camera: slight tilt-down following the dog into the lying pose, then static. No 
 - 各カットに動物が1匹だけ（2匹映っていない）
 - 発話していない間に口が開いていない
 - 冒頭に鳴き声が入っていない
-- 背景・光・ベンチが5カットで同一
-- 各カットが 360×640（9:16）で 6〜8秒、合計30〜40秒
+- 背景・光・ベンチが5カットで同一、柴犬と猫が毎回同じ個体
+- 各カット 360×640（9:16）で 6〜8秒、合計 36秒
 - 画面に文字・ロゴ・透かしが無い
