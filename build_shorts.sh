@@ -70,9 +70,11 @@ lead_silence() {
 
 # 末尾の無音の長さ
 tail_silence() {
+  # 末尾が無音なのは「最後のイベントが silence_start のまま終わる」場合だけ
   awk -v d="$1" '
-    /silence_start:/ { l=$0; sub(/.*silence_start: */, "", l); split(l, a, " "); last=a[1] }
-    END { if (last != "") { x=d-last; if (x > 0) printf "%.2f", x; else print "0" } else print "0" }
+    /silence_start:/ { l=$0; sub(/.*silence_start: */, "", l); split(l, a, " "); start=a[1]; in_sil=1 }
+    /silence_end:/   { in_sil=0 }
+    END { if (in_sil == 1 && start != "") { x=d-start; if (x > 0) printf "%.2f", x; else print "0" } else print "0" }
   '
 }
 
@@ -189,6 +191,21 @@ ffmpeg -hide_banner -loglevel error -y "${inputs[@]}" -filter_complex "${FILTER}
   -c:a aac -b:a 192k -ar 48000 -ac 2 -movflags +faststart "$OUT"
 
 ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$OUT"
+
+# --- 最終ラウドネス合わせ（単パス loudnorm のズレを詰める）-------------------
+I0=$(ffmpeg -hide_banner -nostats -i "$OUT" -af loudnorm=I=-14:print_format=json -f null - 2>&1 \
+  | sed -n 's/.*"input_i" *: *"\([-0-9.]*\)".*/\1/p' | head -1)
+if [ -n "$I0" ]; then
+  NEED=$(awk -v i="$I0" 'BEGIN{d=-14-i; if(d<0)d=-d; print (d>0.4)?1:0}')
+  if [ "$NEED" = "1" ]; then
+    GAIN=$(awk -v i="$I0" 'BEGIN{printf "%.2f", -14-i}')
+    echo "  ラウドネス調整: ${I0} LUFS -> -14 LUFS (${GAIN}dB)"
+    TMPOUT=".norm.$$.mp4"
+    ffmpeg -hide_banner -loglevel error -y -i "$OUT" -c:v copy \
+      -af "volume=${GAIN}dB,alimiter=limit=0.84:attack=5:release=100:level=false" \
+      -c:a aac -b:a 192k -movflags +faststart "$TMPOUT" && mv "$TMPOUT" "$OUT"
+  fi
+fi
 
 # --- 仕上がりの検収（-14 LUFS / TP -1.5 を狙う）----------------------------
 MEAS=$(ffmpeg -hide_banner -nostats -i "$OUT" -af loudnorm=I=-14:TP=-1.5:print_format=json -f null - 2>&1 || true)
