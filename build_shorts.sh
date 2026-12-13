@@ -22,8 +22,8 @@ command -v ffmpeg >/dev/null 2>&1 || { echo "ffmpeg が見つからない（PATH
 command -v ffprobe >/dev/null 2>&1 || { echo "ffprobe が見つからない（PATH を確認）" >&2; exit 1; }
 
 SUBS=""; SUB_SIZE=64; EMIT_CUTS=""
-TRIM_HEAD=1; TRIM_HEAD_MIN=0.60; TRIM_HEAD_KEEP=0.25
-TRIM_TAIL=1; TRIM_TAIL_MIN=1.00; TRIM_TAIL_KEEP=0.40
+TRIM_HEAD=1; TRIM_HEAD_MIN=0.50; TRIM_HEAD_KEEP=0.15
+TRIM_TAIL=1; TRIM_TAIL_MIN=0.70; TRIM_TAIL_KEEP=0.30
 ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -71,11 +71,16 @@ lead_silence() {
 
 # 末尾の無音の長さ
 tail_silence() {
-  # 末尾が無音なのは「最後のイベントが silence_start のまま終わる」場合だけ
-  awk -v d="$1" '
-    /silence_start:/ { l=$0; sub(/.*silence_start: */, "", l); split(l, a, " "); start=a[1]; in_sil=1 }
-    /silence_end:/   { in_sil=0 }
-    END { if (in_sil == 1 && start != "") { x=d-start; if (x > 0) printf "%.2f", x; else print "0" } else print "0" }
+  # EOF が無音のときだけ末尾無音とみなす（silence_end が尺とほぼ同じ場合も含む）
+awk -v d="${1}" '
+    /silence_start:/ { l=$0; sub(/.*silence_start: */, "", l); split(l, a, " "); start=a[1]; in_sil=1; endv="" }
+    /silence_end:/   { l=$0; sub(/.*silence_end: */, "", l); split(l, a, " "); endv=a[1]; in_sil=0 }
+    END {
+      t = 0
+      if (in_sil == 1 && start != "") t = d - start
+      else if (endv != "" && (endv + 0) >= (d - 0.05)) t = d - start
+      if (t > 0) printf "%.2f", t; else print "0"
+    }
   '
 }
 

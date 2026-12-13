@@ -27,11 +27,16 @@ for c in "$@"; do
     /silence_end:/ { l=$0; sub(/.*silence_end: */,"",l); split(l,a," "); if (pending==1) { print a[1]; pending=0 } }
     END { if (pending==1) print "999" }')
   # 末尾の無音
-  # 末尾が無音なのは「最後のイベントが silence_start のまま終わる」場合だけ
+  # EOF が無音のときだけ末尾無音とみなす
   tail=$(printf '%s\n' "$sil" | awk -v d="$dur" '
-    /silence_start:/ { l=$0; sub(/.*silence_start: */,"",l); split(l,a," "); start=a[1]; in_sil=1 }
-    /silence_end:/   { in_sil=0 }
-    END { if (in_sil==1 && start!="") { t=d-start; if (t>0) printf "%.2f", t; else print "0" } else print "0" }')
+    /silence_start:/ { l=$0; sub(/.*silence_start: */,"",l); split(l,a," "); start=a[1]; in_sil=1; endv="" }
+    /silence_end:/   { l=$0; sub(/.*silence_end: */,"",l); split(l,a," "); endv=a[1]; in_sil=0 }
+    END {
+      t=0
+      if (in_sil==1 && start!="") t=d-start
+      else if (endv!="" && (endv+0)>=(d-0.05)) t=d-start
+      if (t>0) printf "%.2f", t; else print "0"
+    }')
 
   verdict=""
   if awk -v h="${head:-0}" 'BEGIN{exit !(h>=0.5)}'; then
