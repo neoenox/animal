@@ -21,7 +21,7 @@ fi
 command -v ffmpeg >/dev/null 2>&1 || { echo "ffmpeg が見つからない（PATH を確認）" >&2; exit 1; }
 command -v ffprobe >/dev/null 2>&1 || { echo "ffprobe が見つからない（PATH を確認）" >&2; exit 1; }
 
-SUBS=""; SUB_SIZE=64
+SUBS=""; SUB_SIZE=64; EMIT_CUTS=""
 TRIM_HEAD=1; TRIM_HEAD_MIN=0.60; TRIM_HEAD_KEEP=0.25
 TRIM_TAIL=1; TRIM_TAIL_MIN=1.00; TRIM_TAIL_KEEP=0.40
 ARGS=()
@@ -31,6 +31,7 @@ while [ $# -gt 0 ]; do
     --sub-size) SUB_SIZE="${2:?}"; shift 2 ;;
     --no-trim-head) TRIM_HEAD=0; shift ;;
     --no-trim-tail) TRIM_TAIL=0; shift ;;
+    --emit-cuts) EMIT_CUTS="${2:?}"; shift 2 ;;
     *) ARGS+=("$1"); shift ;;
   esac
 done
@@ -80,6 +81,8 @@ tail_silence() {
 
 # --- 事前チェック（映像/音声の有無と尺）------------------------------------
 inputs=(); vf=""; af=""; DURS=()
+CUT_START=0
+if [ -n "$EMIT_CUTS" ]; then : > "$EMIT_CUTS"; fi
 i=0
 for c in "${CLIPS[@]}"; do
   [ -f "$c" ] || { echo "クリップが無い: $c" >&2; exit 1; }
@@ -120,6 +123,8 @@ for c in "${CLIPS[@]}"; do
 
   d=$(awk -v s="$src" -v l="$lead" -v t="$tailcut" 'BEGIN{printf "%.3f", s-l-t}')
   DURS+=("$d")
+  if [ -n "$EMIT_CUTS" ]; then printf '%d,%s,%s\n' "$i" "$(awk -v t="$CUT_START" 'BEGIN{printf "%.3f", t}')" "$d" >> "$EMIT_CUTS"; fi
+  CUT_START=$(awk -v a="$CUT_START" -v d="$d" 'BEGIN{printf "%.3f", a+d}')
   inputs+=(-i "$c")
   if [ "$lead" != "0" ] || [ "$tailcut" != "0" ]; then
     endsrc=$(awk -v s="$src" -v t="$tailcut" 'BEGIN{printf "%.3f", s-t}')
