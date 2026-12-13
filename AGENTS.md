@@ -84,6 +84,17 @@
 
 詳細: `ask-studio-2026-12-10.md` / `strategy-2026-12-09.md`
 
+## ブラウザ操作（bsk）
+
+- **必ず新しいウィンドウを立てて作業する。** ユーザーが使っているウィンドウやタブを借りない（作業がぶつかり、相手の操作が中断される）。
+- 手順:
+  1. `bsk browsers` で対象プロファイルの instance を確認
+  2. `bsk session start --browser <instance> --agent-name pi --name <task>` で Agent Window を作る（ここが作業用の新規ウィンドウ）
+  3. 以降の操作はすべて `--session <id>` を付ける
+  4. 画面遷移は `bsk tab create --session <id> --url <url>` で新しいタブを開く（既存タブは触らない）
+  5. 終了時に `bsk session stop --session <id>`
+- 談義チャンネルは拡張が入っているプロファイルの instance を使う。`bsk open` は既存タブに相乗りすることがあるので、共有されたくない作業では使わない。
+
 ## アップロードの約束
 
 - チャンネルは **どうぶつ談義**（`?authuser=4`、チャンネルID `UCeNhmMKOe82xz28fPRCULYw`）。既定のログインは別アカウントなので毎回確認する。
