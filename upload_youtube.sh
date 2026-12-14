@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-FILE=""; TITLE=""; DESC=""; PRIVACY="public"; AUTHUSER=2; STOP_AFTER_INJECT=0; PORT=8765; FORCE=0; PRECHECK_ONLY=0; CHANNEL="どうぶつ談義"; CHANNEL_ID="UCeNhmMKOe82xz28fPRCULYw"
+FILE=""; TITLE=""; DESC=""; PRIVACY="public"; AUTHUSER=2; STOP_AFTER_INJECT=0; PORT=8765; FORCE=0; PRECHECK_ONLY=0; CHANNEL="AI談義"; CHANNEL_ID="UCeNhmMKOe82xz28fPRCULYw"
 while [ $# -gt 0 ]; do
   case "$1" in
     --title) TITLE="${2:?}"; shift 2 ;;
