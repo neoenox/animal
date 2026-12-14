@@ -1,0 +1,78 @@
+=====================================================================
+第7回「整体」 一括プロンプト（Omni 1.2 Flash / 360×640 / 9:16 / 5カット = 34秒）
+基準画像なし。1回の依頼で CUT 1〜5 を順に生成し、1→2→3→4→5 で連結する。
+=====================================================================
+
+【全カット共通】
+- モデル: Omni 1.2 Flash ／ 解像度: 360×640（9:16 縦型・360p ネイティブ）／ 納品: 1080×1920（拡大は編集工程）
+- 映像: フォトリアル実写の動物コメディ。毛並みと解剖の正確さ。浅い被写界深度。カット内でカメラを切り替えない
+- 舞台: 明るいリビング。ベージュのラグ、奥にソファ、右の窓から自然光。5カットすべて同一の部屋・同一の光
+- 猫（タマ）: 成猫。白・オレンジ・黒の三毛、緑の目、ピンクの鼻。全カット同一の個体。声は成人男性・低音・平坦でマイペース（整体師）
+- 柴犬（Shiba）: 成犬オス。クリーム〜オレンジの毛、立ち耳、黒い鼻、巻き尾。全カット同一の個体。声は成人男性・中音・明るく早口（客）
+- 1カットにつき1匹だけ。2匹を同じフレームに入れない
+- 発話者だけが口と顎を動かす。無音時は口を完全に閉じる
+- セリフ冒頭に余計な鳴き声（ワン／ニャー／唸り／鼻息）を入れない
+- 画面に文字・字幕・テロップ・ロゴ・透かし・アニメ・3D・服・人間の手を入れない
+- 2匹は触れない（接触なし）。小道具なし
+
+
+---------------------------------------------------------------------
+CUT 1（7秒・冒頭の見どころ）— 猫
+---------------------------------------------------------------------
+Medium close-up of the calico cat (adult, white/orange/black patches, green eyes). Only the cat is in frame. Never show both animals in the same frame. Eye level, static.
+Action: it sits upright and still on the rug with its tail wrapped around its paws, speaks in a completely calm, professional tone, then blinks once.
+Dialogue: Speaker: Tama the cat (flat, matter-of-fact, like a practitioner). Japanese Line: "はい、ちからを ぜんぶ ぬいて。"
+Lip-sync: natural cat jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without meowing or purring. Ends with the mouth fully closed.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
+
+
+---------------------------------------------------------------------
+CUT 2（7秒）— 柴犬
+---------------------------------------------------------------------
+Tight close-up of the Shiba Inu (adult male, cream-orange fur, pricked ears, curled tail) lying flat on the rug. Only the Shiba Inu is in frame. Never show both animals in the same frame. Eye level, static.
+Action: it lies with its chin near the floor, eyes wide and cheerful, ears perked, and answers with full confidence toward the camera.
+Dialogue: Speaker: Shiba Inu (bright, over-confident). Japanese Line: "ぜんぶ ぬいた！ もう なにも ない！"
+Lip-sync: natural dog jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without barking, whining or growls. Ends with the mouth closed and ears still perked.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
+
+
+---------------------------------------------------------------------
+CUT 3（6秒）— 猫
+---------------------------------------------------------------------
+Tight close-up of the calico cat (same individual as CUT 1). Only the cat is in frame. Never show both animals in the same frame. Eye level, static.
+Action: it keeps its professional composure, one ear rotating slightly, and speaks without moving its body.
+Dialogue: Speaker: Tama the cat (calm instruction). Japanese Line: "では、ゆっくり たちあがって。"
+Lip-sync: natural cat jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without meowing or purring. Ends with the mouth fully closed.
+Output 9:16 vertical at 360x640, 6 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
+
+
+---------------------------------------------------------------------
+CUT 4（7秒）— 柴犬
+---------------------------------------------------------------------
+Tight close-up of the Shiba Inu (same individual as CUT 2). Only the Shiba Inu is in frame. Never show both animals in the same frame. Eye level, static.
+Action: it tries to push itself up, front legs sliding slightly on the rug, then gives up and sinks back down with a completely flat expression before speaking.
+Dialogue: Speaker: Shiba Inu (flat, slightly confused). Japanese Line: "…たてない。 からだが、ない。"
+Lip-sync: natural dog jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without barking or whining. Ends with the mouth closed, head resting on the floor.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
+
+
+---------------------------------------------------------------------
+CUT 5（7秒・オチ）— 猫
+---------------------------------------------------------------------
+Medium close-up of the calico cat (same individual as CUT 1). Only the cat is in frame. Never show both animals in the same frame. Eye level, static.
+Action: it accepts the situation without any surprise, speaks the last line flatly, then closes its eyes slowly as if concluding a session.
+Dialogue: Speaker: Tama the cat (deadpan, final). Japanese Line: "では、きょうは ここまで。"
+Lip-sync: natural cat jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without meowing or purring. Ends with the mouth fully closed and eyes closed.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
+
+
+=====================================================================
+生成後の確認
+=====================================================================
+- 各カットに動物が1匹だけ／2匹が同じフレームに居ない
+- 発話していない間に口が開いていない
+- 冒頭に鳴き声が入っていない
+- 背景・光・ラグが5カットで同一、柴犬と猫が毎回同じ個体
+- 各カット 360×640（9:16）で 6〜7秒、合計 34秒
+- 画面に文字・ロゴ・透かしが無い
+- 2匹が触れていない
