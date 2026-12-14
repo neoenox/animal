@@ -2,15 +2,19 @@
 # YouTube（どうぶつ談義）へアップロードする。
 #
 #   ./upload_youtube.sh <file.mp4> --title "サモエドと猫 #Shorts" [--desc "..."] [--privacy public|unlisted|private]
-#                        [--authuser 4] [--channel "どうぶつ談義"] [--force] [--precheck-only] [--stop-after-inject]
+#                        [--authuser N] [--channel "AI談義"] [--schedule "YYYY-MM-DD HH:MM"|"HH:MM"]
+#                        [--force] [--precheck-only] [--stop-after-inject]
 #
 # 前提: ユーザーの Chrome が bsk に接続されていること。
 # 背景: bsk upload は Google のページで Chrome の "Not allowed" になるため、
 #       ページ内 fetch + DataTransfer でファイルを流し込む（tools/bsk-file-inject.js）。
 set -euo pipefail
 cd "$(dirname "$0")"
+# shellcheck source=config.sh disable=SC1091
+source ./config.sh
 
-FILE=""; TITLE=""; DESC=""; PRIVACY="public"; AUTHUSER=2; STOP_AFTER_INJECT=0; PORT=8765; FORCE=0; PRECHECK_ONLY=0; CHANNEL="AI談義"; CHANNEL_ID="UCeNhmMKOe82xz28fPRCULYw"
+CHANNEL="$CHANNEL_NAME"
+FILE=""; TITLE=""; DESC=""; PRIVACY="public"; STOP_AFTER_INJECT=0; PORT=8736; FORCE=0; PRECHECK_ONLY=0; SCHEDULE=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --title) TITLE="${2:?}"; shift 2 ;;
@@ -21,6 +25,7 @@ while [ $# -gt 0 ]; do
     --force) FORCE=1; shift ;;
     --channel) CHANNEL="${2:?}"; shift 2 ;;
     --channel-id) CHANNEL_ID="${2:?}"; shift 2 ;;
+    --schedule) SCHEDULE="${2:?}"; shift 2 ;;
     --precheck-only) PRECHECK_ONLY=1; shift ;;
     --stop-after-inject) STOP_AFTER_INJECT=1; shift ;;
     -*) echo "unknown option: $1" >&2; exit 2 ;;
@@ -166,6 +171,62 @@ for _ in 1 2 3 4 5; do
   obs
 done
 has 'tab "公開設定"' || { echo "公開設定タブに到達できない" >&2; exit 1; }
+
+if [ -n "$SCHEDULE" ]; then
+  # ---- 予約公開 -------------------------------------------------------------
+  WHEN_DATE=""; WHEN_TIME="$SCHEDULE"
+  case "$SCHEDULE" in
+    *" "*) WHEN_DATE="${SCHEDULE%% *}"; WHEN_TIME="${SCHEDULE##* }" ;;
+  esac
+  TS="${WHEN_TIME%%:*}"; TS=$(printf '%02d' "$TS" 2>/dev/null || echo "$TS")
+  TM="${WHEN_TIME##*:}"; TM=$(printf '%02d' "$TM" 2>/dev/null || echo "$TM")
+  WHEN_TIME="${TS}:${TM}"
+  echo "== 予約設定 (${WHEN_DATE:-既定日} ${WHEN_TIME})"
+
+  click "$(ref 'radio "公開"')"
+  obs
+  EX="$(ref 'button "公開" \[ctx: 動画を')"
+  [ -n "$EX" ] || { echo "スケジュール欄が見つからない" >&2; exit 1; }
+  click "$EX"
+  obs
+  waitfor 'スケジュールを設定' 30 || true
+
+  # 日付: 指定がある場合だけ、カレンダーの日番号を押す
+  if [ -n "$WHEN_DATE" ]; then
+    WANT_DAY=$(printf '%s' "$WHEN_DATE" | awk -F- '{print $3}' | sed 's/^0//')
+    WANT_LABEL=$(printf '%s' "$WHEN_DATE" | awk -F- '{printf "%s/%s/%s", $1, $2, $3}')
+    obs
+    if ! has "\"${WANT_LABEL}\""; then
+      click "$(ref 'button "20[0-9][0-9]/[0-9]+/[0-9]+"')"
+      sleep 2; obs
+      DR="$(ref "button \"${WANT_DAY}\" ")"
+      [ -n "$DR" ] && click "$DR"
+      sleep 2; obs
+      has "\"${WANT_LABEL}\"" || echo "注意: 日付を ${WANT_LABEL} にできなかった（Studio の既定日を使う）" >&2
+    fi
+  fi
+
+  obs
+  TIME_FIELD="$(ref 'textbox "[0-9]+:[0-9]+"')"
+  [ -n "$TIME_FIELD" ] && fill "$TIME_FIELD" "$WHEN_TIME"
+  obs
+  BTN="$(ref 'button "スケジュールを設定"')"
+  [ -n "$BTN" ] || { echo "スケジュール設定ボタンが見つからない" >&2; exit 1; }
+  click "$BTN"
+
+  # 予約ダイアログ（スケジュールされた動画）が出るまで待つ
+  waitfor 'スケジュールされた動画' 45 || true
+  obs
+  URL=$(node tools/vom.js "$VOM" url 2>/dev/null || true)
+  [ -n "$URL" ] || { echo "URL が取れない。Studio で予約状態を確認" >&2; exit 1; }
+  if has 'スケジュールされた動画'; then
+    echo "== 予約完了: $URL（${WHEN_DATE:-既定日} ${WHEN_TIME}）"
+  else
+    echo "== URL は取れたが予約確認ができない: $URL" >&2
+    exit 1
+  fi
+  exit 0
+fi
 
 click "$(ref "radio \"$PRIV_LABEL\"")"
 obs
