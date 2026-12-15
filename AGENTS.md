@@ -95,6 +95,12 @@
   5. 終了時に `bsk session stop --session <id>`
 - 談義チャンネルは拡張が入っているプロファイルの instance を使う。`bsk open` は既存タブに相乗りすることがあるので、共有されたくない作業では使わない。
 
+## AI動画レビュー（google.com/ai）
+
+- **OpenCodeブラウザ（Chrome拡張 `tools.browse.*`）で、もちプロファイル（neoenox@gmail.com）の実Chromeで行う**（2026-12-15 ユーザー指示）。アプリ内ブラウザ（`tools.browser.*`）は使わない（別プロファイルで未ログインのため対象外）。
+- 添付は `tools.browse.upload` で行う。ファイルはbrowseのファイルルート（Temp）配下にコピーしてから渡す。汎用input（accept=""）を使う。
+- レビュー用に原本・最終版は変更しない。
+
 ## アップロードの約束
 
 - チャンネル名は **AI談義**（2026-12-14 リネーム。旧: どうぶつ談義）。チャンネルID `UCeNhmMKOe82xz28fPRCULYw`。
