@@ -1,0 +1,70 @@
+=====================================================================
+第11回「洞窟の家」 一括プロンプト（Omni 1.2 Flash / 360×640 / 9:16 / 5カット = 35秒）
+基準画像なし。1回の依頼で CUT 1〜5 を順に生成し、1→2→3→4→5 で連結する。
+=====================================================================
+
+【全カット共通】
+- モデル: Omni 1.2 Flash ／ 解像度: 360×640（9:16 縦型・360p ネイティブ）／ 納品: 1080×1920（拡大は編集工程）
+- 映像: フォトリアル実写の建築タイムラプス。皮膚と衣類の質感、岩と土の質感を正確に。浅い被写界深度。カット内でカメラを切り替えない
+- 舞台: 灰茶色の岩壁。岩肌には斜めの亀裂と苔の縞模様があり、入口は岩壁の中央下部。周囲は草と土の地面、左から昼の自然光。5カットすべて同一の崖面・同一の光
+- 職人（Craftsman）: 30代男性。短い黒髪と薄い髭。土色の作業シャツとダークグレーの作業ズボン、革の軍手。全カット同一人物・同一服装
+- 台詞なし。誰も話さない。職人は口を閉じたまま作業に集中する
+- 画面に文字・字幕・テロップ・ロゴ・透かし・アニメ・3D・服以外の人物・動物を入れない
+- 作業音のみ（道具の音、土砂の音、環境音）。掛け声・ナレーション・音楽は入れない
+
+
+---------------------------------------------------------------------
+CUT 1（7秒・掘削開始）— 職人
+---------------------------------------------------------------------
+Wide shot of a tall gray-brown cliff face with a diagonal crack and mossy stripes, and the craftsman standing before its lower center. Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
+Action: he swings a pickaxe into the rock face at the marked entrance spot in a steady rhythm, dust puffs rising with each strike, mouth closed and focused.
+Audio: natural pickaxe strikes and falling debris sounds only. No speech, no shouts, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other people, no animals.
+
+
+---------------------------------------------------------------------
+CUT 2（7秒・掘り進めと運搬）— 職人
+---------------------------------------------------------------------
+Medium wide shot of the same cliff face and the same craftsman (same individual as CUT 1). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
+Action: the entrance is now a waist-high arch-shaped dark hole in the same spot. He pushes a wheelbarrow heaped with dirt and small rocks out of the entrance toward the side and dumps the load, then turns back toward the cave. Mouth closed, working steadily.
+Audio: wheelbarrow rolling, dirt dumping and scraping sounds only. No speech, no shouts, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other people, no animals.
+
+
+---------------------------------------------------------------------
+CUT 3（7秒・骨組み）— 職人
+---------------------------------------------------------------------
+Medium shot of the same cliff face entrance and the same craftsman (same individual as CUT 1). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
+Action: the entrance is now full person height. He fits vertical wooden posts and a horizontal beam forming a timber frame around the entrance arch, then lays short logs across the top as a roof edge, tapping them into place with a mallet. Mouth closed, focused.
+Audio: wood tapping and mallet sounds only. No speech, no shouts, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other people, no animals.
+
+
+---------------------------------------------------------------------
+CUT 4（7秒・内壁と床の仕上げ）— 職人
+---------------------------------------------------------------------
+Medium shot inside the same cave and the same craftsman (same individual as CUT 1). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
+Action: inside the finished cave shell, he spreads wet mud plaster smoothly over the inner wall with a trowel while flat stone slabs already cover part of the floor. A small round window hole lets a shaft of daylight into the cave. Mouth closed, working calmly.
+Audio: trowel scraping and soft mud sounds only. No speech, no shouts, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other people, no animals.
+
+
+---------------------------------------------------------------------
+CUT 5（7秒・完成披露）— 職人
+---------------------------------------------------------------------
+Wide shot inside the same finished cave room and the same craftsman (same individual as CUT 1). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
+Action: the cave room is complete with a full stone slab floor, a woven rug, a low wooden table and a rolled futon. A small campfire lantern glows warmly in the center. He sits on a log stool beside the fire holding a mug, relaxing with a calm satisfied expression, mouth closed.
+Audio: gentle fire crackling and quiet room sounds only. No speech, no shouts, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other people, no animals.
+
+
+=====================================================================
+生成後の確認
+=====================================================================
+- 職人が全カット同一人物・同一服装か（短い黒髪と薄い髭、土色の作業シャツ）
+- 岩壁の斜め亀裂と苔の縞、入口の位置が全カット同一か（形の進行だけが変わる）
+- 道具や土砂が動作途中で消えたり増えたりしていないか、身体や顔に破綻がないか
+- 誰も話していないか（口は閉じたまま。掛け声・ナレーションなし）
+- 各カット 360×640（9:16）で 7秒、合計 35秒
+- 画面に文字・ロゴ・透かしが無い
+- 工程順（掘る→運ぶ→組む→仕上げる→完成）の映像になっているか中身で照合する（タイル順を信用せず、工程の見た目で判別してファイル名を付ける）
