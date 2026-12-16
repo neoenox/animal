@@ -1,0 +1,91 @@
+=====================================================================
+第12回「柴犬、影に負ける。」 一括プロンプト（Omni 1.2 Flash / 360×640 / 9:16 / 7カット = 49秒）
+基準画像なし。1回の依頼で CUT 1〜7 を順に生成し、1→2→3→4→5 →6→7 で連結する。
+=====================================================================
+
+【全カット共通】
+- モデル: Omni 1.2 Flash ／ 解像度: 360×640（9:16 縦型・360p ネイティブ）／ 納品: 1080×1920（拡大は編集工程）
+- 映像: フォトリアル実写の動物コメディ。毛並みと解剖の正確さ。浅い被写界深度。カット内でカメラを切り替えない
+- 舞台: 住宅地の路地。左側にコンクリート壁、右側に民家、真ん中に電柱。晴れた昼の強い日差しで、動物たちの影が地面にはっきり映る。7カットすべて同一の路地・同一の光
+- 柴犬（Shiba）: 成犬オス。クリーム〜オレンジの毛、立ち耳、黒い鼻、巻き尾。画面左〜中央に位置する。自信満々だがビビりで、リアクションが大きい
+- 三毛猫（タマ）: 成猫。白・オレンジ・黒の三毛、緑の目、ピンクの鼻。画面右に位置する。冷静沈着
+- 白猫（Shiro）: 成猫。長い白毛、ピンクの鼻。画面右奥〜端に位置する。無表情で観察している
+- 3匹とも同じ個体として毎カット同一の見た目・位置関係を維持する
+- 台詞なし。誰も話さない。動物は口パクをせず、自然な表情の範囲でのみ口を開ける
+- 画面に文字・字幕・テロップ・ロゴ・透かし・アニメ・3D・服・人間の手を入れない
+- 影は地面に映る影としてのみ存在し、独立した生き物として動かさない
+
+
+---------------------------------------------------------------------
+CUT 1（7秒）— 柴犬
+---------------------------------------------------------------------
+Low-angle close-up tracking shot of the Shiba Inu walking proudly toward the camera in a sunny residential alley, concrete wall on the left. Only the Shiba Inu is in frame. Eye level of the dog, static low camera as he approaches.
+Action: he walks confidently toward the camera, then suddenly notices his own long shadow stretching on the pavement beside him, eyes wide, and jumps back startled in the final moments. Mouth closed except for a surprised gasp expression, no talking.
+Audio: pawsteps on pavement and a small startled yip only. No speech, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals in frame.
+
+
+---------------------------------------------------------------------
+CUT 2（7秒）— 柴犬と三毛猫
+---------------------------------------------------------------------
+Medium two-shot in the same sunny alley, the Shiba Inu on the left and the calico cat Tama sitting on the right. Static camera.
+Action: the Shiba Inu turns around and intimidates toward his own shadow on the ground, ears forward, barking stance with front paws planted. Tama sits still with a calm unimpressed expression, mouth closed, watching him.
+Audio: dog barking at the ground and quiet alley ambience only. No speech, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals in frame.
+
+
+---------------------------------------------------------------------
+CUT 3（7秒）— 柴犬と三毛猫
+---------------------------------------------------------------------
+Tracking medium shot in the same alley, the Shiba Inu running away down the alley on the left side of frame, his shadow following naturally on the pavement beside him. Calm Tama trotting behind at a normal pace on the right. Static composition relative to the moving animals, eye level.
+Action: the Shiba Inu glances back in panic while running, Tama follows calmly with a flat expression. Both mouths closed, no talking.
+Audio: running pawsteps only. No speech, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals in frame.
+
+
+---------------------------------------------------------------------
+CUT 4（7秒）— 柴犬と猫2匹
+---------------------------------------------------------------------
+Wide shot of the same alley, the panicking Shiba Inu alone in the center jumping and spinning around his shadow, Tama the calico cat and a fluffy white cat sitting side by side on the right watching with unimpressed expressions. Static camera.
+Action: the Shiba Inu hops and spins in alarm around his own shadow while both cats sit perfectly still, half-closed eyes, completely uninterested. All mouths closed, no talking.
+Audio: scrambling pawsteps only. No speech, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals in frame.
+
+
+---------------------------------------------------------------------
+CUT 5（7秒）— 柴犬と三毛猫
+---------------------------------------------------------------------
+Medium two-shot in the same alley, the Shiba Inu on the left and Tama on the right. Static camera.
+Action: the Shiba Inu pounces and attacks his own shadow on the ground with both front paws in a dramatic special-move pose, then stands proud over it. Tama watches with a flat deadpan expression, mouth closed, no talking from either animal.
+Audio: paw slaps on pavement only. No speech, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals in frame.
+
+
+---------------------------------------------------------------------
+CUT 6（7秒）— 柴犬と白猫
+---------------------------------------------------------------------
+Medium two-shot in the same alley, the Shiba Inu on the left recoiling, and the fluffy white cat sitting calmly on the right in the sunlight with her own shadow cast beside the dog shadow. Static camera.
+Action: the white cat steps into the sun patch and her shadow appears on the pavement next to the dog shadow. The Shiba Inu recoils in shock, ears back, staring at the two shadows. Both cats calm, mouths closed, no talking.
+Audio: quiet alley ambience only. No speech, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals in frame.
+
+
+---------------------------------------------------------------------
+CUT 7（7秒・オチ）— 柴犬と猫2匹
+---------------------------------------------------------------------
+Wide shot of the same alley, the Shiba Inu sitting exhausted in the center bowing his head toward his own shadow, Tama and the white cat walking away down the alley on the right with their backs to the camera. Static camera.
+Action: the Shiba Inu sits down heavily, lowers his head toward his shadow in a victorious bow, while both cats walk away calmly without looking back. All mouths closed, no talking.
+Audio: soft pawsteps walking away only. No speech, no narration.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals in frame.
+
+
+=====================================================================
+生成後の確認
+=====================================================================
+- 柴犬・三毛猫・白猫が混ざらず、位置関係（左=柴犬・右=三毛猫・右奥=白猫）と見た目が全カット同一か
+- 動物が喋っていないか（口パクなし。表情は自然な範囲でよい）
+- 影が独立した生き物として動いておらず、地面の影として自然か
+- 路地・壁・日光の向きが全カットで連続しているか
+- 各カット 360×640（9:16）で 7秒、合計 49秒
+- 画面に文字・ロゴ・透かしが無い
+- シーン順（発見→威嚇→追跡→無関心→必殺攻撃→増殖→勝利宣言）が中身通りか確認する（タイル順を信用せず、映像の中身で照合してファイル名を付ける）

@@ -1,0 +1,104 @@
+=====================================================================
+第12回「柴犬、影に負ける。」 一括プロンプト改訂版（Omni 1.2 Flash / 360×640 / 9:16 / 7カット = 49秒）
+基準画像なし。1回の依頼で CUT 1〜7 を順に生成し、1→2→3→4→5→6→7 で連結する。
+改訂方針: 全カットで台詞を実際に発話させ（話者だけが口を動かす）、歩く・走る・跳ぶなど動きのある演技にする。静止したカットを作らない。
+v7（2026-12-16）: ChatGPT＋Geminiレビュー反映。台詞短縮、三毛猫のツッコミを強める（「いや地面を攻撃してるだけやんけ！」等）、口パクは発話タイミング一致を優先、CUT2の吠え矛盾と複数匹カットの否定指示を整理。
+v8（2026-12-16）: v7レビュー反映。CUT4台詞短縮、CUT6の締め、CUT3・5・7の発話区間を秒単位で明示、CUT5の叩き2回、CUT7白猫の横顔と夕方光、CUT1〜6の日差し統一、CUT4の猫の動き抑制。
+=====================================================================
+
+【全カット共通】
+- モデル: Omni 1.2 Flash ／ 解像度: 360×640（9:16 縦型・360p ネイティブ）／ 納品: 1080×1920（拡大は編集工程）
+- 映像: フォトリアル実写の動物コメディ。毛並みと解剖の正確さ。浅い被写界深度。カット内でカメラを切り替えない（追跡カットではカメラが動物たちに追従する）
+- 舞台: 住宅地の路地。左側にコンクリート壁、右側に民家、真ん中に電柱。CUT 1〜6は同じ昼間の強い日差し（光源の方向と影の長さを統一し、動物たちの影が地面にはっきり映る）。CUT 7だけ日没直前の低い夕方光で影が長く伸びる。7カットとも路地・壁・電柱の配置は同一
+- 柴犬（Shiba）: 成犬オス。クリーム〜オレンジの毛、立ち耳、黒い鼻、巻き尾。画面左〜中央に位置する。声は成人男性・中音・明るい。自信満々だがビビりで、リアクションが大きい
+- 三毛猫（タマ）: 成猫。白・オレンジ・黒の短毛の三毛、緑の目、ピンクの鼻。画面右に位置する。声は成人男性・低音・平坦で、短く強いツッコミ口調。冷静だがツッコミは辛辣
+- 白猫（Shiro）: 成猫。長い白毛、ピンクの鼻。画面右奥〜端に位置する。無表情で観察している
+- 3匹とも同じ個体として毎カット同一の見た目・位置関係を維持する
+- 発話者だけが発話中だけ口と顎を小さく自然に開閉する。他の動物は口を閉じる（音素単位の完全同期は求めず、発話タイミングの一致を優先）
+- セリフ冒頭に余計な鳴き声（ワン／ニャー／唸り／鼻息）を入れない
+- 画面に文字・字幕・テロップ・ロゴ・透かし・アニメ・3D・服・人間の手を入れない
+- 影は地面に映る影としてのみ存在し、独立した生き物として動かさない
+- 主役の柴犬は各カットで動き続ける（歩く・走る・跳ぶ・叩く・振り返る・立ち去る）。猫たちは尻尾・耳・首の小さな反応を付け、ツッコミの瞬間は落ち着いた姿勢を保つ。静止した会話カットを作らない
+
+
+---------------------------------------------------------------------
+CUT 1（7秒）— 柴犬
+---------------------------------------------------------------------
+Low-angle close-up tracking shot of the Shiba Inu trotting briskly toward the camera in a sunny residential alley, concrete wall on the left. Only the Shiba Inu is in frame. Eye level of the dog, camera tracking backward as he approaches.
+Action: he trots briskly toward the camera with fast tail wags, then suddenly notices his own long shadow stretching on the pavement beside him, eyes wide, ears flattened, and leaps backward high with all four paws off the ground in a startled jump in the final moments.
+Dialogue: Speaker: Shiba Inu (bright, then startled). Japanese Line: "うわっ！誰かいる！！"
+Lip-sync: natural small jaw movement only while speaking, timed to the spoken line (no phoneme-perfect sync required). Silent start without barking, whining or growls. Ends with the mouth closed.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 2（7秒）— 柴犬と三毛猫
+---------------------------------------------------------------------
+Medium two-shot in the same sunny alley, the Shiba Inu on the left and the calico cat Tama sitting on the right. Static camera.
+Action: the Shiba Inu spins around and lunges forward twice toward his own shadow on the ground, front paws planted and ears forward, threatening the shadow with his mouth closed (no barking). Tama sits calmly with a calm unimpressed expression, mouth closed, flicking her tail and tilting her head slightly while watching him, then turns her face toward the camera and retorts sharply in the second half.
+Dialogue: Speaker: Tama the cat (sharp tsukkomi). Japanese Line: "いや、お前の影やんけ。"
+Lip-sync: natural small jaw movement only while speaking, timed to the spoken line (no phoneme-perfect sync required). Silent start without meowing or purring. Ends with the mouth fully closed. The dog does not speak in this cut.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 3（7秒）— 柴犬と三毛猫
+---------------------------------------------------------------------
+Tracking medium shot moving alongside the animals in the same alley, the Shiba Inu sprinting away down the alley on the left side of frame, ears flattened back, his shadow following naturally on the pavement beside him. Calm Tama trotting briskly behind at a normal pace on the right.
+Action: the Shiba Inu sprints in panic glancing back repeatedly and shouts first, then Tama trots briskly and speaks dryly in the second half. The dog shouts in seconds 0.5 to 2.5 while sprinting; the cat answers with a sharp tsukkomi in seconds 3.5 to 6.8 while trotting briskly, mouth closed again by second 7. Dog mouth moves only while he speaks in the first half; cat mouth moves only while she speaks in the second half; the non-speaker keeps the mouth closed.
+Dialogue: Speaker: Shiba Inu (panicked). Japanese Line: "なんで追ってくるんだ！！" Then Speaker: Tama the cat (sharp tsukkomi). Japanese Line: "いや、お前が走ってるだけやんけ。"
+Lip-sync: each speaker's jaw moves naturally only while speaking their own line, in sequence and timed to the voice (no phoneme-perfect sync required). Silent start without barking, whining, meowing or purring.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 4（7秒）— 柴犬と猫2匹
+---------------------------------------------------------------------
+Wide shot of the same alley, the panicking Shiba Inu alone in the center frantically hopping, spinning around twice and flailing his front paws around his own shadow, Tama the calico cat and a fluffy white cat sitting on the right with a clear gap between them, watching with unimpressed expressions. Static camera.
+Action: the Shiba Inu keeps hopping and spinning wildly in alarm while Tama turns her head sharply with half-closed eyes and the white cat only lifts its body slightly in place and sits down again in the same spot, both cats completely uninterested. Tama turns her face toward the camera and retorts sharply in the second half while the dog only pants with his mouth closed.
+Dialogue: Speaker: Tama the cat (sharp tsukkomi). Japanese Line: "騒いでんのお前だけやん。"
+Lip-sync: natural small jaw movement only while speaking, timed to the spoken line (no phoneme-perfect sync required). Silent start without meowing or purring. Ends with the mouth fully closed. The dog does not speak in this cut.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 5（7秒）— 柴犬と三毛猫
+---------------------------------------------------------------------
+Medium two-shot in the same alley, the Shiba Inu on the left and Tama on the right. Static camera.
+Action: in seconds 0 to 1.5 the Shiba Inu pounces and slaps his own shadow on the ground with both front paws twice in quick succession, dust puffing at each impact. In seconds 1.5 to 2 he stands proud over it with his chest out. In seconds 2 to 3.2 he shouts his line. In seconds 3.5 to 6.8 Tama flicks her tail, turns her face toward the camera and retorts sharply. Both mouths are closed by second 7. Each animal's mouth moves only while speaking their own line in sequence; the non-speaker keeps the mouth closed.
+Dialogue: Speaker: Shiba Inu (proud, loud). Japanese Line: "必殺！影つぶし！！" Then Speaker: Tama the cat (sharp tsukkomi). Japanese Line: "いや地面を攻撃してるだけやんけ！"
+Lip-sync: each speaker's jaw moves naturally only while speaking their own line, in sequence and timed to the voice (no phoneme-perfect sync required). Silent start without barking, whining, meowing or purring.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 6（7秒）— 柴犬と白猫
+---------------------------------------------------------------------
+Medium two-shot in the same alley, the Shiba Inu on the left recoiling backward, and the fluffy white cat walking into the sun patch on the right with her own shadow cast beside the dog shadow on the pavement. Static camera.
+Action: the white cat walks briskly into the sunlight and her shadow appears on the ground next to the dog shadow. In seconds 3.5 to 5.5 the Shiba Inu leaps backward and scrambles sideways in shock, ears back, staring at the two shadows and shouting his line; his mouth closes again right after the line. The white cat stays calm and silent.
+Dialogue: Speaker: Shiba Inu (shocked, loud). Japanese Line: "増えたっ！！"
+Lip-sync: natural small jaw movement only while speaking, timed to the spoken line (no phoneme-perfect sync required). Silent start without barking, whining or growls. Ends with the mouth closed. The white cat does not speak in this cut.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 7（7秒・オチ）— 柴犬と猫2匹
+---------------------------------------------------------------------
+Wide shot of the same alley a few hours later, just before sunset, in low warm evening sunlight with the sun low outside the frame casting warm rim light on the animals and stretching their shadows long down the depth of the alley, the Shiba Inu sitting exhausted in the center bowing his head toward his own long shadow, Tama (short-haired calico, front right) and the fluffy white cat (long-haired, back right) walking away briskly down the alley on the right in side profile with their faces visible in profile. Static camera.
+Action: in seconds 0.5 to 2.5 the Shiba Inu slumps down heavily with his head only slightly lowered, speaking weakly with pride; after his line ends he slowly bows his head fully toward his own long shadow. In seconds 3.2 to 6.7 the two cats walk away briskly in side profile, the white cat turns her face slightly sideways in profile toward the camera and speaks flatly while walking; Tama never speaks in this cut. Both mouths are closed by second 7. Each animal's mouth moves only while speaking their own line in sequence; the non-speakers keep their mouths closed.
+Dialogue: Speaker: Shiba Inu (weak, proud). Japanese Line: "やった……俺の勝ちだ。" Then Speaker: Shiro the white cat (flat). Japanese Line: "日が沈むだけ。"
+Lip-sync: each speaker's jaw moves naturally only while speaking their own line, in sequence and timed to the voice (no phoneme-perfect sync required). Silent start without barking, whining, meowing or purring.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+=====================================================================
+生成後の確認
+=====================================================================
+- 柴犬・三毛猫・白猫が混ざらず、位置関係（左=柴犬・右=三毛猫・右奥=白猫）と見た目が全カット同一か
+- 話者だけが口を動かし、台詞が台本順と一致するか（タイル順を信用せず中身で照合する）
+- 全カットで動物が動き続けているか（静止したカットがないか）
+- 影が独立した生き物として動いておらず、地面の影として自然か
+- 路地・壁・日光の向きが全カットで連続しているか
+- 各カット 360×640（9:16）で 7秒、合計 49秒
+- 画面に文字・ロゴ・透かしが無い
+- シーン順（発見→威嚇→追跡→無関心→必殺攻撃→増殖→勝利宣言）が中身通りか確認する
