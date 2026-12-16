@@ -3,6 +3,9 @@
 基準画像なし。1回の依頼で CUT 1〜7 を順に生成し、1→2→3→4→5→6→7 で連結する。
 改訂方針: 全カットで台詞を実際に発話させ、歩く・走る・跳ぶなど動きのある演技にする。静止した会話カットを作らない。
 v9（2026-12-16）: AIレビュー（ChatGPT＋Gemini）の差し替え指示を反映。最優先は声の同一性固定（全カット同一人物の声、感情は演技としてのみ分離）、台詞開始を各カット冒頭へ前倒し（動作と発話の並列化）、首輪・ハーネス完全禁止、個体・路地・光源の英語ロック。台詞文は据え置き、CUT5の三毛猫ツッコミ「いや地面を攻撃してるだけやんけ！」はユーザー指定のまま。
+v10（2026-12-16）: 敵対的台本レビュー反映。CUT1は影を最初から画面に映して視認後に叫ぶ、CUT2は三毛猫の歩み寄りと前足の引っ掻き威嚇、CUT4の猫は歩行で静止を排除、CUT6は2つの影の視線比較と台詞補強、CUT7は日没で薄れる影の可視化と「……」削除、速度副詞を強化。
+v11（2026-12-16）: プロンプト敵対的レビュー反映。声質表記を共通ロックに統一、全台詞の発話開始を0.0秒（2話者目は2.4秒）に前倒し、freeze／sits calmly／blinks quickly／effortlessly／without rushing を撤去、非話者の口閉じ秒数と panting 禁止を全カット明記、CUT7の影は「長く薄れる」に修正。
+v12（2026-12-16）: 2次敵対的レビュー反映。acting指定から声質に触れる表現を削除、CUT1のカメラ前進と0.7秒の飛び上がり開始を廃し影視認と発話を0.0秒に統一、CUT3・5・6の発話と動作の開始時刻を同期、calmly／slowly 系の弱い表現を briskly／quickly に置換。声質ロックは共通設定のまま維持。
 =====================================================================
 
 【全カット共通】
@@ -39,40 +42,40 @@ Only the active speaker moves their jaw and lips naturally in sync with the spok
 CUT 1（7秒）— 柴犬
 ---------------------------------------------------------------------
 Low-angle close-up tracking shot in the same Japanese residential alley (grey concrete wall on the left, house wall and utility pole on the right). Only the naked Shiba Inu (no collar, no harness) is in frame, eye-level camera tracking backward as he approaches.
-Action & Timing: From 0.0s to 0.7s, the Shiba Inu trots briskly toward the camera with a confident wagging tail. At 0.7s, he spots his own dark shadow stretching on the asphalt toward the front-left wall, widens his eyes, flattens his ears, and leaps backward with all four paws off the ground from 0.8s to 2.2s while shouting immediately. From 2.2s to 7.0s, he scrambles backward in a low defensive crouch glaring at the shadow with his mouth closed.
-Dialogue (0.8s - 2.3s): Speaker: Shiba Inu (using the exact same mid-range baritone voice; acting: sudden shock and alarm). Japanese Line: "うわっ！誰かいる！！"
-Lip-sync: Shiba Inu's jaw moves naturally only from 0.8s to 2.3s; mouth stays completely closed from 0.0s to 0.8s and 2.3s to 7.0s. Silent start with zero barking, whining, or growls.
+Action & Timing: From 0.0s, the Shiba Inu's own long dark shadow is already visible stretching across the lower frame of the asphalt toward the front-left wall. He spots it immediately, widens his eyes, flattens his ears, and jumps sharply upward with all four paws off the ground from 0.0s to 2.2s while shouting immediately; he never moves toward the camera. From 2.2s to 7.0s, he scrambles backward in a low defensive crouch glaring at the shadow with his mouth closed.
+Dialogue (0.0s - 2.3s): Speaker: Shiba Inu (using the same voice identity as the global SHIBA INU voice lock; acting: sudden alarm, facial expression and body movement only). Japanese Line: "うわっ！誰かいる！！"
+Lip-sync: Shiba Inu's jaw moves naturally only from 0.0s to 2.3s; mouth stays completely closed from 2.3s to 7.0s. Silent start with zero barking, whining, or growls.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
 
 
 ---------------------------------------------------------------------
 CUT 2（7秒）— 柴犬と三毛猫
 ---------------------------------------------------------------------
-Medium two-shot in the identical Japanese residential alley (concrete wall left, house wall and utility pole right, bright upper-right sun casting shadows to the front-left). The naked Shiba Inu is on the left, and the naked short-haired calico cat Tama (half the dog's height, no collar) sits calmly on the right. Static camera.
-Action & Timing: From 0.0s to 2.5s, the Shiba Inu spins and lunges forward twice toward his own ground shadow with front paws planted and ears forward, threatening it silently with his mouth tightly closed (no barking), while Tama watches calmly flicking her tail. From 2.2s to 4.2s, Tama turns her head toward the camera with half-closed deadpan eyes and delivers her retort while the Shiba Inu freezes in shock with his mouth closed. From 4.2s to 7.0s, the Shiba Inu glances nervously between his shadow and Tama while Tama slowly blinks.
-Dialogue (2.2s - 4.0s): Speaker: Tama the calico cat (using the exact same low-pitched monotone bass voice; acting: dry deadpan retort). Japanese Line: "いや、お前の影やんけ。"
-Lip-sync: Only Tama's jaw moves naturally from 2.2s to 4.0s, closing completely at 4.0s. The Shiba Inu keeps his mouth closed for the entire 0.0s to 7.0s. Silent start with zero meowing, purring, or barking.
+Medium two-shot in the identical Japanese residential alley (concrete wall left, house wall and utility pole right, bright upper-right sun casting shadows to the front-left). The naked Shiba Inu is on the left, and the naked short-haired calico cat Tama (half the dog's height, no collar) walks in from the right and keeps moving. Static camera.
+Action & Timing: From 0.0s to 4.0s, Tama walks in briskly from the right without stopping; the Shiba Inu rapidly paws and scratches at his own ground shadow with his front paws planted and ears forward, threatening it silently with his mouth tightly closed (no barking), while Tama keeps walking and flicking her tail. From 0.0s to 2.0s, Tama turns her head toward the Shiba Inu with half-closed deadpan eyes and delivers her retort while the Shiba Inu continues rapidly scratching his shadow with his mouth closed. From 4.2s to 7.0s, the Shiba Inu glances nervously between his shadow and Tama while Tama blinks quickly.
+Dialogue (0.0s - 2.0s): Speaker: Tama the calico cat (using the same voice identity as the global TAMA voice lock; acting: dry deadpan retort). Japanese Line: "いや、お前の影やんけ。"
+Lip-sync: Only Tama's jaw moves naturally from 0.0s to 2.0s, closing completely at 2.0s. The Shiba Inu keeps his mouth closed from 0.0s to 7.0s. Zero panting, barking, whining, or meowing. Silent start with zero meowing, purring, or barking.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
 
 
 ---------------------------------------------------------------------
 CUT 3（7秒）— 柴犬と三毛猫
 ---------------------------------------------------------------------
-Tracking medium shot moving alongside the animals down the identical Japanese alley (concrete wall left, house wall right, upper-right sun casting sharp ground shadows to the front-left). The naked Shiba Inu sprints away on the left with ears flattened back and his shadow tracking naturally on the asphalt beside him; naked Tama trots effortlessly at a calm normal pace on the right.
-Action & Timing: From 0.0s to 3.0s, the Shiba Inu sprints in panic glancing back at his shadow and shouts from 0.4s to 2.2s, closing his mouth at 2.2s while continuing to run. From 2.6s to 5.4s, Tama trots steadily beside him, glances at the camera, and delivers her deadpan retort from 2.6s to 5.0s, closing her mouth at 5.0s. From 5.0s to 7.0s, both continue moving down the alley with mouths closed.
-Dialogue 1 (0.4s - 2.2s): Speaker: Shiba Inu (using the exact same mid-range baritone voice; acting: breathless panic). Japanese Line: "なんで追ってくるんだ！！"
-Dialogue 2 (2.6s - 5.0s): Speaker: Tama the calico cat (using the exact same low-pitched monotone bass voice; acting: calm deadpan retort). Japanese Line: "いや、お前が走ってるだけやんけ。"
-Lip-sync: Shiba Inu moves his jaw only from 0.4s to 2.2s; Tama moves her jaw only from 2.6s to 5.0s. Non-speakers keep mouths closed. Zero barking, whining, meowing, or purring.
+Tracking medium shot moving alongside the animals down the identical Japanese alley (concrete wall left, house wall right, upper-right sun casting sharp ground shadows to the front-left). The naked Shiba Inu sprints at full speed away on the left with ears flattened back and his shadow tracking naturally on the asphalt beside him; naked Tama runs alongside on the right with quick, short, agile steps without slowing down.
+Action & Timing: From 0.0s to 3.0s, the Shiba Inu sprints at full speed in panic, rapidly turning his head over his shoulder several times, and shouts from 0.0s to 2.2s, closing his mouth at 2.2s while continuing to run. From 2.4s to 5.0s, Tama runs alongside him with quick short steps while delivering her deadpan retort, closing her mouth at 5.0s. From 5.0s to 7.0s, both continue moving down the alley with mouths closed.
+Dialogue 1 (0.0s - 2.2s): Speaker: Shiba Inu (using the same voice identity as the global SHIBA INU voice lock; acting: panic shown by speed and head turns only). Japanese Line: "なんで追ってくるんだ！！"
+Dialogue 2 (2.4s - 5.0s): Speaker: Tama the calico cat (using the same voice identity as the global TAMA voice lock; acting: calm deadpan retort). Japanese Line: "いや、お前が走ってるだけやんけ。"
+Lip-sync: Shiba Inu moves his jaw only from 0.0s to 2.2s; Tama moves her jaw only from 2.4s to 5.0s. Non-speakers keep mouths closed from 0.0s to 7.0s. Zero panting, barking, whining, or meowing. Zero barking, whining, meowing, or purring.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
 
 
 ---------------------------------------------------------------------
 CUT 4（7秒）— 柴犬と猫2匹
 ---------------------------------------------------------------------
-Wide shot of the identical Japanese alley (concrete wall left, house wall and utility pole right, upper-right sun casting shadows front-left). The Shiba Inu is the only animal moving energetically in the center-left of the frame, hopping and spinning wildly around his own ground shadow; on the right side, naked Tama and naked Shiro (long-haired pure white cat, no collar) sit side-by-side with a clear gap, watching completely unimpressed. Static camera.
-Action & Timing: From 0.0s to 2.5s, the Shiba Inu hops frantically in circles pawing at his shadow with his mouth closed, while Tama turns her head sharply with half-closed eyes and Shiro merely shifts her weight slightly in place. From 2.2s to 4.3s, Tama faces the camera and speaks her retort while the Shiba Inu stops hopping, freezes in an awkward mid-crouch with mouth closed, and stares at her. From 4.3s to 7.0s, the Shiba Inu slumps his ears in embarrassment while both cats sit motionless except for a slow tail flick.
-Dialogue (2.2s - 4.2s): Speaker: Tama the calico cat (using the exact same low-pitched monotone bass voice; acting: cold unimpressed retort). Japanese Line: "騒いでんのお前だけやん。"
-Lip-sync: Only Tama's jaw moves naturally from 2.2s to 4.2s, closing completely at 4.2s. The Shiba Inu and Shiro keep their mouths closed for the entire 0.0s to 7.0s. Zero barking, panting, or meowing.
+Wide shot of the identical Japanese alley (concrete wall left, house wall and utility pole right, upper-right sun casting shadows front-left). The Shiba Inu is the only animal moving energetically in the center-left of the frame, hopping and spinning rapidly without stopping around his own ground shadow; on the right side, naked Tama and naked Shiro (long-haired pure white cat, no collar, appearing here for the first time as she walks in from the back right) stand side-by-side with a clear gap, walking a few steps and turning their heads, watching completely unimpressed. Static camera.
+Action & Timing: From 0.0s to 4.2s, the Shiba Inu keeps hopping and spinning rapidly around his shadow with his mouth closed without freezing, while Tama walks with brisk steps turning her head sharply with half-closed eyes and Shiro walks in from the back right without stopping. From 0.0s to 4.2s, Tama keeps walking, turns her head toward the Shiba Inu and speaks her retort with a dismissive expression while the Shiba Inu continues hopping rapidly with his mouth closed. From 4.2s to 7.0s, the Shiba Inu keeps shifting his weight briskly with ears lowered, while both cats walk briskly toward the depth of the alley flicking their tails.
+Dialogue (0.0s - 2.0s): Speaker: Tama the calico cat (using the same voice identity as the global TAMA voice lock; acting: cold unimpressed retort). Japanese Line: "騒いでんのお前だけやん。"
+Lip-sync: Tama's jaw moves naturally only from 0.0s to 2.0s, closing completely at 2.0s. The Shiba Inu and Shiro keep their mouths closed from 0.0s to 7.0s. Zero barking, panting, whining, or meowing.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut, no text, no subtitles, no logos, no cartoon or 3D style.
 
 
@@ -80,31 +83,31 @@ Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut, no text, no subtitl
 CUT 5（7秒）— 柴犬と三毛猫
 ---------------------------------------------------------------------
 Medium two-shot in the identical Japanese alley (concrete wall left, house wall and utility pole right, upper-right sun casting shadows front-left). Naked Shiba Inu on the left, naked Tama sitting on the right. Static camera.
-Action & Timing: From 0.0s to 1.2s, the Shiba Inu pounces and slaps his own ground shadow twice in quick succession with both front paws (small dust puffs on impact) while simultaneously shouting the first half of his line. From 1.2s to 2.4s, he puffs out his chest standing proudly over the shadow as he finishes his line, closing his mouth at 2.4s. From 2.7s to 6.3s, Tama flicks her tail, turns her face toward the camera, and delivers her sharp retort without rushing, closing her mouth at 6.3s. From 6.3s to 7.0s, the Shiba Inu's proud smile drops into confusion with mouth closed.
-Dialogue 1 (0.4s - 2.3s): Speaker: Shiba Inu (using the exact same mid-range baritone voice; acting: triumphant boastful shout). Japanese Line: "必殺！影つぶし！！"
-Dialogue 2 (2.7s - 6.3s): Speaker: Tama the calico cat (using the exact same low-pitched monotone bass voice; acting: sharp exasperated tsukkomi retort). Japanese Line: "いや地面を攻撃してるだけやんけ！"
-Lip-sync: Shiba Inu moves his jaw only from 0.4s to 2.3s; Tama moves her jaw only from 2.7s to 6.3s. Non-speakers keep mouths closed. Zero barking, whining, or meowing.
+Action & Timing: From 0.0s to 1.2s, the Shiba Inu raises both front paws high quickly and slams them forcefully onto the head area of his own ground shadow twice in rapid succession (small dust puffs on impact) while simultaneously shouting the first half of his line. From 1.2s to 2.4s, he keeps making energetic attacking gestures toward the shadow while finishing his line, closing his mouth at 2.4s. From 2.7s to 6.3s, Tama flicks her tail, turns her face toward the camera, and delivers her sharp retort with crisp natural timing while tilting her head, closing her mouth at 6.3s. From 6.3s to 7.0s, the Shiba Inu's proud smile drops into confusion with mouth closed.
+Dialogue 1 (0.0s - 2.3s): Speaker: Shiba Inu (using the same voice identity as the global SHIBA INU voice lock; acting: triumphant boastful shout). Japanese Line: "必殺！影つぶし！！"
+Dialogue 2 (2.4s - 6.3s): Speaker: Tama the calico cat (using the same voice identity as the global TAMA voice lock; acting: sharp exasperated tsukkomi retort). Japanese Line: "いや地面を攻撃してるだけやんけ！"
+Lip-sync: Shiba Inu moves his jaw only from 0.0s to 2.3s; Tama moves her jaw only from 2.4s to 6.3s. Non-speakers keep mouths closed from 0.0s to 7.0s. Zero panting, barking, whining, or meowing. Zero barking, whining, or meowing.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
 
 
 ---------------------------------------------------------------------
 CUT 6（7秒）— 柴犬と白猫
 ---------------------------------------------------------------------
-Medium-wide two-shot in the identical Japanese alley (concrete wall left, house wall and utility pole right, upper-right sun casting shadows front-left). Naked Shiba Inu on the left, and naked Shiro (long-haired pure white cat, no collar) walking calmly on the right. Static camera.
-Action & Timing: From 0.0s to 1.6s, Shiro walks briskly from the shade on the right into the bright sunlight patch, casting a second distinct cat shadow on the asphalt right next to the Shiba Inu's shadow. From 1.5s to 3.2s, the Shiba Inu spots the second shadow, flattens his ears, leaps backward, and scrambles sideways in shock while shouting his line, closing his mouth at 3.2s. From 3.2s to 7.0s, the Shiba Inu trembles staring at the two shadows on the pavement while Shiro calmly sits down beside her shadow with her mouth closed.
-Dialogue (1.6s - 3.1s): Speaker: Shiba Inu (using the exact same mid-range baritone voice; acting: panicked disbelief). Japanese Line: "増えたっ！！"
-Lip-sync: Only Shiba Inu's jaw moves naturally from 1.6s to 3.1s, closing completely at 3.1s. Shiro keeps her mouth completely closed for the entire 0.0s to 7.0s. Zero barking, whining, or meowing.
+Medium-wide two-shot in the identical Japanese alley (concrete wall left, house wall and utility pole right, upper-right sun casting shadows front-left). Naked Shiba Inu on the left, and naked Shiro (long-haired pure white cat, no collar) walking briskly on the right. Static camera.
+Action & Timing: The Shiba Inu's long shadow is already stretched on the asphalt from the start. From 0.0s to 1.6s, Shiro walks briskly from the shade on the right into the bright sunlight patch, casting a second distinct cat shadow on the asphalt right next to the Shiba Inu's shadow. From 1.6s to 3.4s, immediately after the second shadow becomes clearly visible, the Shiba Inu rapidly compares both shadows, looks back and forth rapidly between the two shadows, flattens his ears, leaps quickly backward, and scrambles sideways in shock while shouting his line, closing his mouth at 3.4s. From 3.2s to 7.0s, the Shiba Inu trembles staring at the two shadows on the pavement while Shiro quickly sits down beside her shadow with her mouth closed.
+Dialogue (0.0s - 3.4s): Speaker: Shiba Inu (using the same voice identity as the global SHIBA INU voice lock; acting: panicked disbelief). Japanese Line: "うわ、敵が増えたっ！！"
+Lip-sync: Shiba Inu's jaw moves naturally from 0.0s to 3.4s, closing completely at 3.4s. Shiro keeps her mouth completely closed from 0.0s to 7.0s. Zero panting, barking, whining, or meowing. Zero barking, whining, or meowing.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
 
 
 ---------------------------------------------------------------------
 CUT 7（7秒・オチ）— 柴犬と猫2匹
 ---------------------------------------------------------------------
-Wide shot of the identical Japanese alley at sunset (concrete wall left, house wall and utility pole right), bathed in warm low orange evening sunlight from outside the frame that stretches long faint shadows across the asphalt. Naked Shiba Inu sits exhausted in the center-left; naked Tama (front right) and naked Shiro (back right) walk away down the alley in side profile. Static camera.
-Action & Timing: From 0.0s to 2.8s, the Shiba Inu slumps down heavily with a tired satisfied sigh posture and speaks weakly with pride from 0.5s to 2.7s, closing his mouth at 2.7s and slowly bowing his head toward his fading shadow from 2.7s to 4.5s. From 3.2s to 6.2s, Tama and Shiro walk briskly away down the right side of the alley in side profile; Shiro turns her head slightly sideways toward the camera and delivers her deadpan closing line from 3.4s to 5.4s while walking, closing her mouth at 5.4s. From 5.4s to 7.0s, the Shiba Inu freezes mid-bow as the two cats walk out toward the end of the alley.
-Dialogue 1 (0.5s - 2.7s): Speaker: Shiba Inu (using the exact same mid-range baritone voice; acting: exhausted weak pride). Japanese Line: "やった……俺の勝ちだ。"
-Dialogue 2 (3.4s - 5.4s): Speaker: Shiro the white cat (using the exact same cool mid-low alto voice; acting: completely flat emotionless delivery). Japanese Line: "日が沈むだけ。"
-Lip-sync: Shiba Inu moves his jaw only from 0.5s to 2.7s; Shiro moves her jaw only from 3.4s to 5.4s; Tama keeps her mouth closed for the entire 0.0s to 7.0s. Zero barking, whining, meowing, or purring.
+Wide shot of the identical Japanese alley at sunset (concrete wall left, house wall and utility pole right), bathed in warm low orange evening sunlight from outside the frame; the animals shadows are visibly lengthening and fading on the asphalt as the sun sets. Naked Shiba Inu drops onto his haunches in the center-left; naked Tama (front right) and naked Shiro (back right) walk briskly away down the alley in side profile. Static camera.
+Action & Timing: From 0.0s to 2.5s, the Shiba Inu drops onto his haunches with a heavy thud and puffs his chest out forcefully while speaking with tired pride from 0.0s to 2.3s, closing his mouth at 2.3s, then shifts his weight and holds his head high looking down at his long fading shadow from 2.3s to 7.0s. From 2.4s to 7.0s, Tama and Shiro walk briskly away down the right side of the alley in side profile; Shiro stays in profile facing down the alley and delivers her deadpan closing line from 2.4s to 4.6s while walking, closing her mouth at 4.6s. From 4.6s to 7.0s, the Shiba Inu continues shifting his weight proudly as the two cats walk out toward the end of the alley.
+Dialogue 1 (0.0s - 2.3s): Speaker: Shiba Inu (using the same voice identity as the global SHIBA INU voice lock; acting: exhaustion shown by posture only). Japanese Line: "やった、俺の勝ちだ！"
+Dialogue 2 (2.4s - 4.6s): Speaker: Shiro the white cat (using the same voice identity as the global SHIRO voice lock; acting: completely flat emotionless delivery). Japanese Line: "ただ日が沈んだだけ。"
+Lip-sync: Shiba Inu moves his jaw only from 0.0s to 2.3s; Shiro moves her jaw only from 2.4s to 4.6s; Tama keeps her mouth closed from 0.0s to 7.0s. Zero panting, barking, whining, or meowing. Zero barking, whining, meowing, or purring.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
 
 

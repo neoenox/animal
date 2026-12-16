@@ -1,0 +1,122 @@
+=====================================================================
+第12回「柴犬、影に負ける。」 一括プロンプト v9（Omni 1.2 Flash / 360×640 / 9:16 / 7カット = 49秒）
+基準画像なし。1回の依頼で CUT 1〜7 を順に生成し、1→2→3→4→5→6→7 で連結する。
+改訂方針: 全カットで台詞を実際に発話させ、歩く・走る・跳ぶなど動きのある演技にする。静止した会話カットを作らない。
+v9（2026-12-16）: AIレビュー（ChatGPT＋Gemini）の差し替え指示を反映。最優先は声の同一性固定（全カット同一人物の声、感情は演技としてのみ分離）、台詞開始を各カット冒頭へ前倒し（動作と発話の並列化）、首輪・ハーネス完全禁止、個体・路地・光源の英語ロック。台詞文は据え置き、CUT5の三毛猫ツッコミ「いや地面を攻撃してるだけやんけ！」はユーザー指定のまま。
+v10（2026-12-16）: 敵対的台本レビュー反映。CUT1は影を最初から画面に映して視認後に叫ぶ、CUT2は三毛猫の歩み寄りと前足の引っ掻き威嚇、CUT4の猫は歩行で静止を排除、CUT6は2つの影の視線比較と台詞補強、CUT7は日没で薄れる影の可視化と「……」削除、速度副詞を強化。
+=====================================================================
+
+【全カット共通】
+- モデル: Omni 1.2 Flash ／ 解像度: 360×640（9:16 縦型・360p ネイティブ）／ 納品: 1080×1920（拡大は編集工程）
+- 映像: Photorealistic live-action handheld smartphone footage look, natural 35mm lens perspective, realistic fur texture with individual guard hairs, natural asphalt grain, no shallow bokeh blur that melts background details, crisp natural daylight. No cuts, no zooms, no text, no subtitles, no logos, no cartoon or 3D style, no clothing, no human hands.
+
+[GLOBAL CONSISTENCY LOCK - APPLY TO ALL CUTS 1-7]
+VOICE IDENTITY LOCK - ABSOLUTE PRIORITY:
+Each animal has one permanent, individually identifiable voice identity. The exact same voice identity must be preserved across all seven cuts.
+SHIBA INU: One consistent adult male Japanese voice, medium pitch, bright and slightly rounded timbre, clear natural Japanese pronunciation, conversational Tokyo Japanese accent, consistent vocal texture, resonance, breathiness, and speaking rhythm.
+TAMA (CALICO CAT): One consistent adult male Japanese voice, low pitch, dry and slightly husky timbre, crisp natural Japanese pronunciation, conversational Tokyo Japanese accent, consistent vocal texture, resonance, breathiness, and speaking rhythm.
+SHIRO (WHITE CAT): One consistent adult female Japanese voice, medium-low pitch, soft and clean timbre, calm natural Japanese pronunciation, conversational Tokyo Japanese accent, consistent vocal texture, resonance, breathiness, and speaking rhythm.
+VOICE IDENTITY IS IMMUTABLE: Never change, reinterpret, replace, imitate, or regenerate a character's vocal identity between cuts. Pitch, timbre, resonance, accent, vocal texture, habitual intonation, and speaking style must remain identical across all seven cuts. Emotional expression must be conveyed exclusively through acting intensity, facial expression, and body language. Emotion must never alter the speaker's fundamental voice identity. A frightened line, a proud line, and a tired line spoken by the Shiba Inu must unmistakably sound like the same individual speaker. Do not introduce new voices, substitute voices, voice doubling, voice layering, or character voice imitation. Do not let one animal speak another animal's lines.
+
+CHARACTER IDENTITY LOCK:
+There are exactly three individual animal characters in the entire production. Each character is a unique persistent individual, not a newly generated replacement. Never merge, duplicate, morph, exchange, recolor, or swap any character. Never transfer coat markings, body proportions, facial features, or fur length between animals. Maintain consistent body size and relative proportions across every cut.
+1. SHIBA INU: Adult male Shiba Inu, medium-sized, cream-to-orange coat with white markings on muzzle, chest and belly, erect triangular ears, black nose, tightly curled tail. Completely naked fur: NO collar, NO harness, NO leash, NO tag, NO clothing, NO accessories. Positioned on the left-to-center of the frame.
+2. TAMA: Adult short-haired calico cat, half the height of the Shiba Inu, white base coat with distinct black and orange patches in the same locations every cut, green eyes, pink nose. Completely naked fur: NO collar, NO bell, NO harness, NO clothing. Positioned on the right side of the frame.
+3. SHIRO: Adult long-haired pure white cat, same size as Tama, fluffy coat and tail, pink nose. Completely naked fur: NO collar, NO bell, NO harness, NO clothing. Positioned on the far-right / back-right of the frame. Always refer to her by the name Shiro, never as an unnamed white cat.
+Only include the characters explicitly listed in each individual cut. Never introduce background animals, extra cats, extra dogs, reflections resembling additional animals, or duplicate characters. When multiple animals are visible, maintain clear physical separation between them; never overlap their heads, bodies, legs, or silhouettes.
+
+LOCATION, SUN AND SHADOW LOCK:
+All seven cuts take place in exactly the same narrow Japanese residential alley: weathered grey concrete block wall on the left, wooden and siding Japanese house wall with a sliding door on the right, one grey concrete utility pole on the right-center, cracked grey asphalt pavement. Preserve the same wall, buildings, pole, pavement texture, alley width and background architecture in every cut. Do not redesign, mirror, rotate, or relocate the environment between cuts.
+CUTS 1-6: Fixed bright afternoon sun high from the upper-right rear, casting sharp, dark, continuous ground shadows toward the front-left. Consistent shadow direction, sharpness, sun elevation, exposure and color temperature.
+CUT 7: The same alley, later on the same day, shortly before sunset. The sun is lower, warm low evening light from outside the frame, and the longer shadows follow the changed sunlight direction in physically consistent positions. The architecture and camera orientation remain unchanged. This is a time transition, not a location transition.
+SHADOW PHYSICS: Every shadow is directly attached to and physically caused by its corresponding animal. Shadow position, orientation, length and movement must match the animal's actual position, pose and movement. Shadows stay flat on the pavement. No independent movement, no delayed movement, no autonomous behavior, no facial features on shadows. A shadow appears only because its animal entered the sunlight.
+
+LIP-SYNC RULE:
+Only the active speaker moves their jaw and lips naturally in sync with the spoken timestamps stated in each cut. Non-speakers keep their mouths completely closed with zero panting or barking for the entire cut. Zero animal vocalizations (no barks, whines, growls, meows, or purrs) before or after lines. Silent start in every cut.
+- 画面に文字・字幕・テロップ・ロゴ・透かし・アニメ・3D・服・首輪・ハーネス・リード・人間の手を入れない
+
+
+---------------------------------------------------------------------
+CUT 1（7秒）— 柴犬
+---------------------------------------------------------------------
+Low-angle close-up tracking shot in the same Japanese residential alley (grey concrete wall on the left, house wall and utility pole on the right). Only the naked Shiba Inu (no collar, no harness) is in frame, eye-level camera tracking backward as he approaches.
+Action & Timing: From 0.0s to 0.7s, the Shiba Inu trots briskly toward the camera with a confident wagging tail. At 0.7s, he spots his own long dark shadow already stretching across the lower frame of the asphalt toward the front-left wall, widens his eyes, flattens his ears, and leaps quickly backward with all four paws off the ground from 0.8s to 2.2s while shouting immediately. From 2.2s to 7.0s, he scrambles backward in a low defensive crouch glaring at the shadow with his mouth closed.
+Dialogue (0.8s - 2.3s): Speaker: Shiba Inu (using the exact same mid-range baritone voice; acting: sudden shock and alarm). Japanese Line: "うわっ！誰かいる！！"
+Lip-sync: Shiba Inu's jaw moves naturally only from 0.8s to 2.3s; mouth stays completely closed from 0.0s to 0.8s and 2.3s to 7.0s. Silent start with zero barking, whining, or growls.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 2（7秒）— 柴犬と三毛猫
+---------------------------------------------------------------------
+Medium two-shot in the identical Japanese residential alley (concrete wall left, house wall and utility pole right, bright upper-right sun casting shadows to the front-left). The naked Shiba Inu is on the left, and the naked short-haired calico cat Tama (half the dog's height, no collar) sits calmly on the right. Static camera.
+Action & Timing: From 0.0s to 2.5s, Tama walks in from the right and sits; the Shiba Inu paws and scratches at his own ground shadow with his front paws planted and ears forward, threatening it silently with his mouth tightly closed (no barking), while Tama watches flicking her tail. From 2.2s to 4.2s, Tama turns her head toward the camera with half-closed deadpan eyes and delivers her retort while the Shiba Inu freezes in shock with his mouth closed. From 4.2s to 7.0s, the Shiba Inu glances nervously between his shadow and Tama while Tama slowly blinks.
+Dialogue (2.2s - 4.0s): Speaker: Tama the calico cat (using the exact same low-pitched monotone bass voice; acting: dry deadpan retort). Japanese Line: "いや、お前の影やんけ。"
+Lip-sync: Only Tama's jaw moves naturally from 2.2s to 4.0s, closing completely at 4.0s. The Shiba Inu keeps his mouth closed for the entire 0.0s to 7.0s. Silent start with zero meowing, purring, or barking.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 3（7秒）— 柴犬と三毛猫
+---------------------------------------------------------------------
+Tracking medium shot moving alongside the animals down the identical Japanese alley (concrete wall left, house wall right, upper-right sun casting sharp ground shadows to the front-left). The naked Shiba Inu sprints at full speed away on the left with ears flattened back and his shadow tracking naturally on the asphalt beside him; naked Tama trots effortlessly at a calm normal pace on the right.
+Action & Timing: From 0.0s to 3.0s, the Shiba Inu sprints in panic glancing back at his shadow and shouts from 0.4s to 2.2s, closing his mouth at 2.2s while continuing to run. From 2.6s to 5.4s, Tama trots steadily beside him, glances at the camera, and delivers her deadpan retort from 2.6s to 5.0s, closing her mouth at 5.0s. From 5.0s to 7.0s, both continue moving down the alley with mouths closed.
+Dialogue 1 (0.4s - 2.2s): Speaker: Shiba Inu (using the exact same mid-range baritone voice; acting: breathless panic). Japanese Line: "なんで追ってくるんだ！！"
+Dialogue 2 (2.6s - 5.0s): Speaker: Tama the calico cat (using the exact same low-pitched monotone bass voice; acting: calm deadpan retort). Japanese Line: "いや、お前が走ってるだけやんけ。"
+Lip-sync: Shiba Inu moves his jaw only from 0.4s to 2.2s; Tama moves her jaw only from 2.6s to 5.0s. Non-speakers keep mouths closed. Zero barking, whining, meowing, or purring.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 4（7秒）— 柴犬と猫2匹
+---------------------------------------------------------------------
+Wide shot of the identical Japanese alley (concrete wall left, house wall and utility pole right, upper-right sun casting shadows front-left). The Shiba Inu is the only animal moving energetically in the center-left of the frame, hopping and spinning wildly around his own ground shadow; on the right side, naked Tama and naked Shiro (long-haired pure white cat, no collar, appearing here for the first time as she walks in from the back right) stand side-by-side with a clear gap, walking a few steps and turning their heads, watching completely unimpressed. Static camera.
+Action & Timing: From 0.0s to 2.5s, the Shiba Inu hops frantically in circles pawing at his shadow with his mouth closed, while Tama turns her head sharply with half-closed eyes and Shiro walks in from the back right and stops beside Tama. From 2.2s to 4.3s, Tama faces the camera and speaks her retort while the Shiba Inu stops hopping, freezes in an awkward mid-crouch with mouth closed, and stares at her. From 4.3s to 7.0s, the Shiba Inu slumps his ears in embarrassment shifting his weight, while both cats walk slowly toward the depth of the alley flicking their tails.
+Dialogue (2.2s - 4.2s): Speaker: Tama the calico cat (using the exact same low-pitched monotone bass voice; acting: cold unimpressed retort). Japanese Line: "騒いでんのお前だけやん。"
+Lip-sync: Only Tama's jaw moves naturally from 2.2s to 4.2s, closing completely at 4.2s. The Shiba Inu and Shiro keep their mouths closed for the entire 0.0s to 7.0s. Zero barking, panting, or meowing.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut, no text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 5（7秒）— 柴犬と三毛猫
+---------------------------------------------------------------------
+Medium two-shot in the identical Japanese alley (concrete wall left, house wall and utility pole right, upper-right sun casting shadows front-left). Naked Shiba Inu on the left, naked Tama sitting on the right. Static camera.
+Action & Timing: From 0.0s to 1.2s, the Shiba Inu raises both front paws high quickly and slams them forcefully onto the head area of his own ground shadow twice in rapid succession (small dust puffs on impact) while simultaneously shouting the first half of his line. From 1.2s to 2.4s, he puffs out his chest standing proudly over the shadow as he finishes his line, closing his mouth at 2.4s. From 2.7s to 6.3s, Tama flicks her tail, turns her face toward the camera, and delivers her sharp retort without rushing, closing her mouth at 6.3s. From 6.3s to 7.0s, the Shiba Inu's proud smile drops into confusion with mouth closed.
+Dialogue 1 (0.4s - 2.3s): Speaker: Shiba Inu (using the exact same mid-range baritone voice; acting: triumphant boastful shout). Japanese Line: "必殺！影つぶし！！"
+Dialogue 2 (2.7s - 6.3s): Speaker: Tama the calico cat (using the exact same low-pitched monotone bass voice; acting: sharp exasperated tsukkomi retort). Japanese Line: "いや地面を攻撃してるだけやんけ！"
+Lip-sync: Shiba Inu moves his jaw only from 0.4s to 2.3s; Tama moves her jaw only from 2.7s to 6.3s. Non-speakers keep mouths closed. Zero barking, whining, or meowing.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 6（7秒）— 柴犬と白猫
+---------------------------------------------------------------------
+Medium-wide two-shot in the identical Japanese alley (concrete wall left, house wall and utility pole right, upper-right sun casting shadows front-left). Naked Shiba Inu on the left, and naked Shiro (long-haired pure white cat, no collar) walking calmly on the right. Static camera.
+Action & Timing: The Shiba Inu's long shadow is already stretched on the asphalt from the start. From 0.0s to 1.6s, Shiro walks briskly from the shade on the right into the bright sunlight patch, casting a second distinct cat shadow on the asphalt right next to the Shiba Inu's shadow. From 1.5s to 3.4s, the Shiba Inu spots the second shadow, looks back and forth rapidly between the two shadows, flattens his ears, leaps quickly backward, and scrambles sideways in shock while shouting his line, closing his mouth at 3.4s. From 3.2s to 7.0s, the Shiba Inu trembles staring at the two shadows on the pavement while Shiro calmly sits down beside her shadow with her mouth closed.
+Dialogue (1.6s - 3.4s): Speaker: Shiba Inu (using the exact same mid-range baritone voice; acting: panicked disbelief). Japanese Line: "うわ、敵が増えたっ！！"
+Lip-sync: Only Shiba Inu's jaw moves naturally from 1.6s to 3.4s, closing completely at 3.4s. Shiro keeps her mouth completely closed for the entire 0.0s to 7.0s. Zero barking, whining, or meowing.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+---------------------------------------------------------------------
+CUT 7（7秒・オチ）— 柴犬と猫2匹
+---------------------------------------------------------------------
+Wide shot of the identical Japanese alley at sunset (concrete wall left, house wall and utility pole right), bathed in warm low orange evening sunlight from outside the frame; the animals shadows are visibly fading and shortening on the asphalt as the sun sets. Naked Shiba Inu sits exhausted in the center-left; naked Tama (front right) and naked Shiro (back right) walk away down the alley in side profile. Static camera.
+Action & Timing: From 0.0s to 2.8s, the Shiba Inu slumps down heavily with a tired satisfied sigh posture and speaks with tired pride from 0.5s to 2.7s, closing his mouth at 2.7s, then puffs his chest out proudly and holds his head high looking down at his fading shadow from 2.7s to 7.0s. From 3.2s to 6.2s, Tama and Shiro walk briskly away down the right side of the alley in side profile; Shiro turns her head slightly sideways toward the camera and delivers her deadpan closing line from 3.4s to 5.4s while walking, closing her mouth at 5.4s. From 5.4s to 7.0s, the Shiba Inu freezes mid-bow as the two cats walk out toward the end of the alley.
+Dialogue 1 (0.5s - 2.7s): Speaker: Shiba Inu (using the exact same mid-range baritone voice; acting: exhausted weak pride). Japanese Line: "やった、俺の勝ちだ！"
+Dialogue 2 (3.4s - 5.4s): Speaker: Shiro the white cat (using the exact same cool mid-low alto voice; acting: completely flat emotionless delivery). Japanese Line: "ただ日が沈んだだけ。"
+Lip-sync: Shiba Inu moves his jaw only from 0.5s to 2.7s; Shiro moves her jaw only from 3.4s to 5.4s; Tama keeps her mouth closed for the entire 0.0s to 7.0s. Zero barking, whining, meowing, or purring.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style.
+
+
+=====================================================================
+生成後の確認
+=====================================================================
+- 柴犬・三毛猫・白猫の声が全カットで同一人物に聞こえるか（別人化したら不合格）
+- 首輪・ハーネス・リードが無いか（混入したら不合格）
+- 話者だけが指定秒数に口を動かし、台詞が台本順と一致するか（タイル順を信用せず中身で照合する）
+- 各カットの第一声が冒頭〜2秒以内に始まるか（頭の間延びが残ったら不合格）
+- 路地・壁・電柱・日光の向きと影が全カットで連続しているか
+- 各カット 360×640（9:16）で 7秒、合計 49秒
+- 画面に文字・ロゴ・透かしが無い
+- シーン順（発見→威嚇→追跡→無関心→必殺攻撃→増殖→勝利宣言）が中身通りか確認する

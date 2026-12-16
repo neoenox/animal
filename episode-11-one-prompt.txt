@@ -1,23 +1,24 @@
 =====================================================================
-第11回「洞窟の家」 一括プロンプト（Omni 1.2 Flash / 360×640 / 9:16 / 5カット = 35秒）
+第11回「洞窟の家」 一括プロンプト改訂版（Omni 1.2 Flash / 360×640 / 9:16 / 5カット = 35秒）
 基準画像なし。1回の依頼で CUT 1〜5 を順に生成し、1→2→3→4→5 で連結する。
+改訂方針: 工程の物理的な進行（穴なし→素の穴→骨組み→内装→完成）を各カットで明示し、職人の服装・見た目を全カットで固定する。
 =====================================================================
 
 【全カット共通】
 - モデル: Omni 1.2 Flash ／ 解像度: 360×640（9:16 縦型・360p ネイティブ）／ 納品: 1080×1920（拡大は編集工程）
 - 映像: フォトリアル実写の建築タイムラプス。皮膚と衣類の質感、岩と土の質感を正確に。浅い被写界深度。カット内でカメラを切り替えない
 - 舞台: 灰茶色の岩壁。岩肌には斜めの亀裂と苔の縞模様があり、入口は岩壁の中央下部。周囲は草と土の地面、左から昼の自然光。5カットすべて同一の崖面・同一の光
-- 職人（Craftsman）: 30代男性。短い黒髪と薄い髭。土色の作業シャツとダークグレーの作業ズボン、革の軍手。全カット同一人物・同一服装
+- 職人（Craftsman）: 30代男性。短い黒髪と薄い髭。ダークオリーブ色の作業ジャケット、茶色のカーゴパンツ、工作用手袋を全カットで着用（服装を変えない）。全カット同一人物
 - 台詞なし。誰も話さない。職人は口を閉じたまま作業に集中する
-- 画面に文字・字幕・テロップ・ロゴ・透かし・アニメ・3D・服以外の人物・動物を入れない
+- 画面に文字・字幕・テロップ・ロゴ・透かし・アニメ・3D・服以外の人物・動物を入れない。岩に記号や模様を描かない
 - 作業音のみ（道具の音、土砂の音、環境音）。掛け声・ナレーション・音楽は入れない
 
 
 ---------------------------------------------------------------------
 CUT 1（7秒・掘削開始）— 職人
 ---------------------------------------------------------------------
-Wide shot of a tall gray-brown cliff face with a diagonal crack and mossy stripes, and the craftsman standing before its lower center. Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
-Action: he swings a pickaxe into the rock face at the marked entrance spot in a steady rhythm, dust puffs rising with each strike, mouth closed and focused.
+Wide shot of a tall gray-brown cliff face with a diagonal crack and mossy stripes, plain rock surface with no symbols or markings, and the craftsman standing before its lower center. Same craftsman as described: 30s man, short black hair, light beard, dark olive work jacket, brown cargo pants, work gloves. Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
+Action: no hole exists yet. He swings a pickaxe into the same spot on the rock face in a steady rhythm, small cracks and dust puffs appearing at the impact point only, mouth closed and focused.
 Audio: natural pickaxe strikes and falling debris sounds only. No speech, no shouts, no narration.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other people, no animals.
 
@@ -25,8 +26,8 @@ Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitl
 ---------------------------------------------------------------------
 CUT 2（7秒・掘り進めと運搬）— 職人
 ---------------------------------------------------------------------
-Medium wide shot of the same cliff face and the same craftsman (same individual as CUT 1). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
-Action: the entrance is now a waist-high arch-shaped dark hole in the same spot. He pushes a wheelbarrow heaped with dirt and small rocks out of the entrance toward the side and dumps the load, then turns back toward the cave. Mouth closed, working steadily.
+Medium wide shot of the same cliff face and the same craftsman (same individual as CUT 1, same dark olive work jacket, brown cargo pants and work gloves). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
+Action: the entrance is now a rough waist-high dirt hole with jagged unfinished edges in the same spot. No stone arch and no wooden frame exist yet. He pushes a wheelbarrow heaped with dirt and small rocks out of the hole toward the side and dumps the load, then turns back toward the cave. Mouth closed, working steadily.
 Audio: wheelbarrow rolling, dirt dumping and scraping sounds only. No speech, no shouts, no narration.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other people, no animals.
 
@@ -34,8 +35,8 @@ Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitl
 ---------------------------------------------------------------------
 CUT 3（7秒・骨組み）— 職人
 ---------------------------------------------------------------------
-Medium shot of the same cliff face entrance and the same craftsman (same individual as CUT 1). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
-Action: the entrance is now full person height. He fits vertical wooden posts and a horizontal beam forming a timber frame around the entrance arch, then lays short logs across the top as a roof edge, tapping them into place with a mallet. Mouth closed, focused.
+Medium shot from a three-quarter side angle of the same cliff face entrance and the same craftsman (same individual as CUT 1, same dark olive work jacket, brown cargo pants and work gloves). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
+Action: the rough dirt hole is now full person height, still without any stone arch trim. He fits vertical wooden posts and a horizontal top beam forming a timber frame around the entrance, the beam resting stable on the posts above his shoulder height so his face stays fully visible beside the frame. He taps the beam end joint into place with a wooden mallet. Mouth closed, focused.
 Audio: wood tapping and mallet sounds only. No speech, no shouts, no narration.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other people, no animals.
 
@@ -43,8 +44,8 @@ Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitl
 ---------------------------------------------------------------------
 CUT 4（7秒・内壁と床の仕上げ）— 職人
 ---------------------------------------------------------------------
-Medium shot inside the same cave and the same craftsman (same individual as CUT 1). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
-Action: inside the finished cave shell, he spreads wet mud plaster smoothly over the inner wall with a trowel while flat stone slabs already cover part of the floor. A small round window hole lets a shaft of daylight into the cave. Mouth closed, working calmly.
+Medium shot inside the same cave and the same craftsman (same individual as CUT 1, same dark olive work jacket, brown cargo pants and work gloves). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
+Action: inside the cave shell, he spreads wet mud plaster smoothly over the inner wall with a trowel in slow strokes while flat stone slabs already cover part of the floor. A small round window hole lets a shaft of daylight into the cave. Mouth closed, working calmly.
 Audio: trowel scraping and soft mud sounds only. No speech, no shouts, no narration.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other people, no animals.
 
@@ -52,8 +53,8 @@ Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitl
 ---------------------------------------------------------------------
 CUT 5（7秒・完成披露）— 職人
 ---------------------------------------------------------------------
-Wide shot inside the same finished cave room and the same craftsman (same individual as CUT 1). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
-Action: the cave room is complete with a full stone slab floor, a woven rug, a low wooden table and a rolled futon. A small campfire lantern glows warmly in the center. He sits on a log stool beside the fire holding a mug, relaxing with a calm satisfied expression, mouth closed.
+Wide shot inside the same finished cave room and the same craftsman (same individual as CUT 1, still wearing the same dark olive work jacket, brown cargo pants and work gloves). Only the craftsman is in frame. Never show other people or animals in the same frame. Eye level, static camera.
+Action: the cave room is complete with a full stone slab floor, a woven rug, a low wooden table and a rolled futon. A small contained fire burns low and steady in a metal fire basket on the floor. He sits on a log stool beside the fire holding a mug, relaxing with a calm satisfied expression, mouth closed.
 Audio: gentle fire crackling and quiet room sounds only. No speech, no shouts, no narration.
 Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other people, no animals.
 
@@ -61,7 +62,9 @@ Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitl
 =====================================================================
 生成後の確認
 =====================================================================
-- 職人が全カット同一人物・同一服装か（短い黒髪と薄い髭、土色の作業シャツ）
+- 職人が全カット同一人物・同一服装か（短い黒髪と薄い髭、ダークオリーブの作業ジャケット。歴史衣装風・エプロン・鉢巻き・袖なしに変わっていないか）
+- 岩壁に白い十字などの記号・模様が浮かんでいないか
+- 工程の進行が物理的に正しいか（CUT2で石アーチが完成していないか、CUT3で顔が梁に隠れていないか）
 - 岩壁の斜め亀裂と苔の縞、入口の位置が全カット同一か（形の進行だけが変わる）
 - 道具や土砂が動作途中で消えたり増えたりしていないか、身体や顔に破綻がないか
 - 誰も話していないか（口は閉じたまま。掛け声・ナレーションなし）
