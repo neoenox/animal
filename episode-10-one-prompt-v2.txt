@@ -1,0 +1,87 @@
+=====================================================================
+第10回「まねは していません」 一括プロンプト v2（Omni 1.2 Flash / 360×640 / 9:16 / 5カット = 32秒）
+基準画像なし。1回の依頼で CUT 1〜5 を順に生成し、1→2→3→4→5 で連結する。
+v2改訂（2026-12-16）: 初回生成で柴犬の声が1カット目だけ男性・3/5カット目が女性に別人化し、字幕と音声に「ちゃん」「の」の追加が出た。声の同一性を英文で絶対固定し、発話文の逐語発音をロックする。
+=====================================================================
+
+【全カット共通】
+- モデル: Omni 1.2 Flash ／ 解像度: 360×640（9:16 縦型・360p ネイティブ）／ 納品: 1080×1920（拡大は編集工程）
+- 映像: フォトリアル実写の動物コメディ。毛並みと解剖の正確さ。浅い被写界深度。カット内でカメラを切り替えない
+- 舞台: 明るいリビング。ベージュのソファ、木のフローリング、左の窓から昼の自然光。5カットすべて同一の部屋・同一の光
+- 柴犬（Shiba Inu）: 成犬オス。クリーム〜オレンジの毛、立ち耳、黒い鼻、巻き尾。全カット同一の個体
+- 猫（Tama）: 成猫。白・オレンジ・黒の三毛、緑の目、ピンクの鼻。全カット同一の個体
+- 1カットにつき1匹だけ。2匹を同じフレームに入れない
+- 発話者だけが口と顎を動かす。無音時は口を完全に閉じる
+- セリフ冒頭に余計な鳴き声（ワン／ニャー／唸り／鼻息）を入れない
+- 画面に文字・字幕・テロップ・ロゴ・透かし・アニメ・3D・服・人間の手を入れない
+- 2匹は触れない（接触なし）。小道具なし
+
+[GLOBAL CONSISTENCY LOCK - APPLY TO ALL CUTS 1-5]
+VOICE IDENTITY LOCK - ABSOLUTE PRIORITY:
+SHIBA INU: One permanent adult male Japanese voice, medium pitch, bright slightly rounded timbre, clear natural Japanese pronunciation, conversational Tokyo Japanese accent. Identical vocal texture, resonance, breathiness and speaking rhythm in every single cut.
+TAMA (CALICO CAT): One permanent adult male Japanese voice, low pitch, dry slightly husky timbre, crisp natural Japanese pronunciation, conversational Tokyo Japanese accent. Identical vocal texture, resonance, breathiness and speaking rhythm in every single cut.
+VOICE IDENTITY IS IMMUTABLE: Never change, reinterpret, replace, imitate, or regenerate a character's voice between cuts. Pitch, timbre, resonance, accent, vocal texture, habitual intonation and speaking style must stay identical across all five cuts. Emotional expression must be conveyed exclusively through acting intensity, facial expression and body language. Emotion must never alter the fundamental voice identity. A cheerful line, a surprised line and a flat line spoken by the Shiba Inu must unmistakably sound like the same individual speaker.
+CUT 5 IMPORTANT: The Shiba Inu keeps its own permanent voice in CUT 5. The "imitation of the cat's manner" is expressed ONLY by a flat facial expression, a relaxed posture and an even, unhurried delivery. Do NOT change the Shiba Inu's voice to a higher pitch, a female voice, or the cat's voice.
+PRONUNCIATION LOCK: Speak each Japanese line exactly as written. Do not add, drop or substitute any particle, ending or honorific. Specifically: do not add ちゃん after タマ, and do not add の to the end of CUT 3.
+CHARACTER IDENTITY LOCK: Each animal is one unique persistent individual. Never merge, duplicate, morph, recolor, or swap the animals. Never transfer coat markings, body proportions or facial features between them. No collar, no harness, no bell, no clothing on either animal.
+LOCATION LOCK: All five cuts are in the same bright living room with the same beige sofa, wooden floor and daylight from the left window. Light direction and background stay identical.
+
+---------------------------------------------------------------------
+CUT 1（7秒・冒頭の見どころ）— 柴犬
+---------------------------------------------------------------------
+Medium close-up of the Shiba Inu (adult male, cream-orange fur, pricked ears, curled tail). Only the Shiba Inu is in frame. Never show both animals in the same frame. Eye level, static.
+Action: it sits on the floor looking slightly upward, tail sweeping the floor in a slow wag, and speaks toward the camera with a happy squint. Acting only, voice unchanged.
+Dialogue: Speaker: Shiba Inu (permanent voice identity from VOICE IDENTITY LOCK). Japanese Line: "タマ、おはよう！きょうも 元気だね！"
+Lip-sync: natural dog jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without barking, whining or growls. Ends with the mouth closed and tail still wagging.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
+
+---------------------------------------------------------------------
+CUT 2（6秒）— 猫
+---------------------------------------------------------------------
+Tight close-up of the calico cat (adult, white/orange/black patches, green eyes). Only the cat is in frame. Never show both animals in the same frame. Eye level, static.
+Action: it barely moves except for a slow blink, then replies in a few flat words toward the camera. Acting only, voice unchanged.
+Dialogue: Speaker: Tama the cat (permanent voice identity from VOICE IDENTITY LOCK). Japanese Line: "元気ですね。"
+Lip-sync: natural cat jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without meowing or purring. Ends with the mouth fully closed and a long blink.
+Output 9:16 vertical at 360x640, 6 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
+
+---------------------------------------------------------------------
+CUT 3（6秒）— 柴犬
+---------------------------------------------------------------------
+Tight close-up of the Shiba Inu (same individual as CUT 1). Only the Shiba Inu is in frame. Never show both animals in the same frame. Eye level, static.
+Action: its ears shoot up, eyes wide, head tilting slightly to one side in surprise, then it speaks quickly toward the camera. Acting only, voice unchanged.
+Dialogue: Speaker: Shiba Inu (permanent voice identity from VOICE IDENTITY LOCK). Japanese Line: "えっ、いま まねした？"
+Lip-sync: natural dog jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without barking or whining. Ends with the mouth closed, ears still up.
+Output 9:16 vertical at 360x640, 6 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
+
+---------------------------------------------------------------------
+CUT 4（6秒）— 猫
+---------------------------------------------------------------------
+Medium close-up of the calico cat (same individual as CUT 2). Only the cat is in frame. Never show both animals in the same frame. Eye level, static.
+Action: it does not move at all except for a slow blink, and delivers the denial calmly as an established fact. Acting only, voice unchanged.
+Dialogue: Speaker: Tama the cat (permanent voice identity from VOICE IDENTITY LOCK). Japanese Line: "まねは、していません。"
+Lip-sync: natural cat jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without meowing or purring. Ends with the mouth fully closed.
+Output 9:16 vertical at 360x640, 6 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
+
+---------------------------------------------------------------------
+CUT 5（7秒・オチ）— 柴犬
+---------------------------------------------------------------------
+Tight close-up of the Shiba Inu (same individual as CUT 1). Only the Shiba Inu is in frame. Never show both animals in the same frame. Eye level, static.
+Action: it pauses, ears relax, then adopts a flat, unhurried manner toward the camera with a relaxed face. Keep the same Shiba Inu voice as all other cuts; the cat-like manner is acting only.
+Dialogue: Speaker: Shiba Inu (permanent voice identity from VOICE IDENTITY LOCK). Japanese Line: "おはよう。きょうも 元気ですね。"
+Lip-sync: natural dog jaw and muzzle movement strictly synchronized with the Japanese dialogue. Silent start without barking or whining. Ends with the mouth closed and a single slow blink.
+Output 9:16 vertical at 360x640, 7 seconds. No zoom, no cut. No text, no subtitles, no logos, no cartoon or 3D style, no other animals.
+
+=====================================================================
+生成後の確認
+=====================================================================
+- 各カットに動物が1匹だけ／2匹が同じフレームに居ない
+- 発話していない間に口が開いていない
+- 冒頭に鳴き声が入っていない
+- 背景・光・ソファが5カットで同一、柴犬と猫が毎回同じ個体
+- **柴犬の声が全5カットで同一人物（男性・中音）か。CUT 1とCUT 3/5で声質が変わっていないか**
+- **猫の声が全カットで同一人物（男性・低音）か**
+- **CUT 5で柴犬の声が猫や女性声に変わっていないか**
+- **実際の発話が台詞と一字一句一致するか（「ちゃん」「の」の追加が無いか）**
+- 各カット 360×640（9:16）で 6〜7秒、合計 32秒
+- 画面に文字・ロゴ・透かしが無い
+- 各カットの実際の台詞がCUT順と一致するか確認する（タイル順を信用せず、台詞の中身で照合してファイル名を付ける）
